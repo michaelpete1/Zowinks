@@ -76,6 +76,8 @@ export default async function CategoryPage({
     throw error;
   }
 
+  const visibleProducts = productsResponse.products.filter((product) => product.visible !== false);
+
   return (
     <div className="min-h-screen bg-[linear-gradient(180deg,#050b16_0%,#07142a_48%,#0b1d3b_100%)] text-slate-100">
       <Navbar />
@@ -160,16 +162,17 @@ export default async function CategoryPage({
                 Items in {category.name}
               </h2>
             </div>
-            <span className="text-sm text-slate-400">
-              Page {productsResponse.meta.currentPage} of{" "}
-              {productsResponse.meta.totalPages}
-            </span>
+            {productsResponse.meta.totalPages > 0 ? (
+              <span className="text-sm text-slate-400">
+                Page {productsResponse.meta.currentPage} of{" "}
+                {productsResponse.meta.totalPages}
+              </span>
+            ) : null}
           </div>
 
+          {visibleProducts.length ? (
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {productsResponse.products
-              .filter((product) => product.visible !== false)
-              .map((product) => (
+            {visibleProducts.map((product) => (
               <article
                 key={product.id}
                 className="overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#0a1020] shadow-[0_16px_40px_rgba(0,0,0,0.18)]"
@@ -226,6 +229,16 @@ export default async function CategoryPage({
               </article>
               ))}
           </div>
+          ) : (
+            <div className="rounded-[1.5rem] border border-dashed border-white/15 bg-[#0a1020] p-8 text-center">
+              <p className="text-sm text-slate-300">
+                No products are listed on this page. Contact us to ask about availability.
+              </p>
+              <Link href="/request-quote" className="mt-4 inline-block text-sm font-semibold text-[#f3c74d] hover:underline">
+                Request a quote &rarr;
+              </Link>
+            </div>
+          )}
         </section>
 
         {productsResponse.meta.totalPages > 1 ? (

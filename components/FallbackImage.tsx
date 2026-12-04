@@ -78,6 +78,7 @@ export default function FallbackImage({
         className={className}
         style={imageStyle}
         priority={isEager}
+        fetchPriority={fetchPriority}
         quality={82}
         onLoad={handleLoad}
         onError={handleError}
@@ -96,6 +97,7 @@ export default function FallbackImage({
       className={className}
       style={imageStyle}
       priority={isEager}
+      fetchPriority={fetchPriority}
       quality={82}
       onLoad={handleLoad}
       onError={handleError}

@@ -8,7 +8,7 @@ import { getAppSettings } from "../../lib/app-settings";
 export const metadata: Metadata = {
   title: "Request Bulk Quote",
   description:
-    "Request a bulk quote for laptops, desktops, accessories, and bulk IT orders from Zowkins Enterprise.",
+    "Request a bulk quote for laptops, desktops, accessories, and bulk IT orders from Zowkins Enterprises Ltd.",
 };
 
 export const revalidate = 60;

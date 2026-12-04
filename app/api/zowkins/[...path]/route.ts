@@ -128,6 +128,11 @@ async function proxy(request: NextRequest, pathSegments: string[]) {
       responseHeaders.set("cache-control", cacheControl);
     }
 
+    for (const name of ["retry-after", "ratelimit", "ratelimit-policy"]) {
+      const value = upstreamResponse.headers.get(name);
+      if (value) responseHeaders.set(name, value);
+    }
+
     const setCookie = upstreamResponse.headers.get("set-cookie");
     if (setCookie) {
       responseHeaders.set("set-cookie", setCookie);

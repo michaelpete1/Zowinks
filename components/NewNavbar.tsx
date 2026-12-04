@@ -5,21 +5,20 @@
 import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useCart } from "../hooks/useCart";
-import { ApiError, zowkinsApi } from "../lib/zowkins-api";
+import { ApiError, zowkinsApi, type PortalUser } from "../lib/zowkins-api";
 
 export default function Navbar() {
   const items = useCart((state) => state.items);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [user, setUser] = useState<any>(null);
-  const [pathname, setPathname] = useState("/");
+  const [user, setUser] = useState<{ token: string | null; user: PortalUser } | null>(null);
+  const pathname = usePathname();
   const router = useRouter();
   const isHome = pathname === "/";
 
   useEffect(() => {
-    setPathname(window.location.pathname);
     const restoreSession = async () => {
       const token = localStorage.getItem("portalToken");
       if (!token) return;
@@ -195,8 +194,10 @@ export default function Navbar() {
                 : "border-[#f3c74d]/25 bg-white/8 text-white hover:bg-white/15"
             }`}
             onClick={() => setOpen((value) => !value)}
-            aria-label="Toggle menu"
-            title="Toggle menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            title={open ? "Close menu" : "Open menu"}
           >
             <svg
               viewBox="0 0 24 24"
@@ -220,6 +221,7 @@ export default function Navbar() {
             onClick={() => setOpen(false)}
           />
           <div
+            id="mobile-navigation"
             className={`fixed inset-0 z-[10001] overflow-y-auto shadow-2xl lg:hidden ${isHome ? "bg-[linear-gradient(180deg,#07142a_0%,#050b16_100%)] text-slate-100" : "bg-[#050b16] text-slate-100"} animate-menu-slide-in`}
           >
             <div

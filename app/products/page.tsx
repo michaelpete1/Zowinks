@@ -16,7 +16,7 @@ import { WHATSAPP_MESSAGE_URL } from "../../lib/whatsapp";
 export const metadata: Metadata = {
   title: "Products",
   description:
-    "Browse business laptops, desktops, accessories, and product collections from Zowkins Enterprise.",
+    "Browse business laptops, desktops, accessories, and product collections from Zowkins Enterprises Ltd.",
 };
 
 export const revalidate = 60;

@@ -7,6 +7,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/services",
     "/contact",
+    "/categories",
+    "/request-quote",
+    "/full-quote-bill",
     "/cart",
     "/products",
     "/laptops",
@@ -25,7 +28,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return routes.map((route) => ({
     url: `${siteUrl}${route}`,
-    lastModified: new Date(),
     changeFrequency: route === "/" ? "weekly" : "monthly",
     priority: route === "/" ? 1 : 0.7,
   }));
