@@ -7,7 +7,7 @@ import { getAppSettings } from "../../lib/app-settings";
 
 export const metadata: Metadata = {
   title: "Request a Quote",
-  description: "Request pricing for laptops, desktops, accessories, and bulk IT orders from Zowkins Enterprise.",
+  description: "Request pricing for laptops, desktops, accessories, and bulk IT orders from Zowkins Enterprises Ltd.",
 };
 
 export const revalidate = 60;

@@ -1,13 +1,12 @@
 "use client";
 
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { zowkinsApi } from "../lib/zowkins-api";
 import { WHATSAPP_MESSAGE_URL } from "../lib/whatsapp";
+import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_URL } from "../lib/contact";
 
 const hiddenPaths = ["/admin"];
 
@@ -170,10 +169,10 @@ export default function Footer() {
 
           <div className="flex flex-col items-start gap-2 text-xs text-slate-400 md:items-end">
             <a
-              href="tel:07036359024"
+              href={BUSINESS_PHONE_URL}
               className="transition-colors hover:text-[#f3c74d]"
             >
-              07036359024
+              {BUSINESS_PHONE_DISPLAY}
             </a>
             <a
               href={WHATSAPP_MESSAGE_URL}
@@ -221,7 +220,7 @@ export default function Footer() {
 
             <div className="flex flex-wrap gap-3">
               <a
-                href="tel:07036359024"
+                href={BUSINESS_PHONE_URL}
                 className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#050b16] px-4 py-2 text-sm font-semibold text-white transition hover:border-[#f3c74d]/45 hover:text-[#f3c74d]"
               >
                 <span aria-hidden="true">📞</span>

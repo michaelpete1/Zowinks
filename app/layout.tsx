@@ -7,8 +7,8 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://zowkins.com",
   ),
   title: {
-    default: "Zowkins Enterprise",
-    template: "%s | Zowkins Enterprise",
+    default: "Zowkins Enterprises Ltd",
+    template: "%s | Zowkins Enterprises Ltd",
   },
   description:
     "Business laptops, desktops, accessories, and IT procurement solutions for modern teams.",
@@ -16,17 +16,17 @@ export const metadata: Metadata = {
     google: "8agw80EvOvtr_C3PnzZ0OYiO1jsYU7vjnIue9H_HR2I",
   },
   openGraph: {
-    title: "Zowkins Enterprise",
+    title: "Zowkins Enterprises Ltd",
     description:
       "Business laptops, desktops, accessories, and IT procurement solutions for modern teams.",
     url: "/",
-    siteName: "Zowkins Enterprise",
+    siteName: "Zowkins Enterprises Ltd",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Zowkins Enterprise",
+    title: "Zowkins Enterprises Ltd",
     description:
       "Business laptops, desktops, accessories, and IT procurement solutions for modern teams.",
   },

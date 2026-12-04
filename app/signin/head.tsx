@@ -1,7 +1,7 @@
 export default function Head() {
   return (
     <>
-      <title>Admin Sign In | Zowkins Enterprise LTD</title>
+      <title>Admin Sign In | Zowkins Enterprises Ltd</title>
       <meta name="robots" content="noindex, nofollow" />
     </>
   );

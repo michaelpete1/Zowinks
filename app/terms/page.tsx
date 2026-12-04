@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Navbar from "../../components/NewNavbar";
+import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_URL } from "../../lib/contact";
 
 const lastUpdated = "July 2025";
 
@@ -10,7 +11,7 @@ const sections = [
   },
   {
     title: "2. Who we are",
-    body: "Zowkins Enterprise LTD is an IT hardware procurement company based in Abuja, Nigeria. We supply laptops, desktops, accessories, networking equipment, and related IT products to individuals and businesses.",
+    body: "Zowkins Enterprises Ltd is an IT hardware procurement company based in Abuja, Nigeria. We supply laptops, desktops, accessories, networking equipment, and related IT products to individuals and businesses.",
   },
   {
     title: "3. Products and pricing",
@@ -50,7 +51,7 @@ const sections = [
   },
   {
     title: "12. Intellectual property",
-    body: "All content on this site — including the Zowkins name, logo, product descriptions, images, and site layout — is the property of Zowkins Enterprise LTD or its licensors. You may not reproduce, distribute, modify, or use any content for commercial purposes without our prior written consent.",
+    body: "All content on this site — including the Zowkins name, logo, product descriptions, images, and site layout — is the property of Zowkins Enterprises Ltd or its licensors. You may not reproduce, distribute, modify, or use any content for commercial purposes without our prior written consent.",
   },
   {
     title: "13. Third-party services",
@@ -58,7 +59,7 @@ const sections = [
   },
   {
     title: "14. Limitation of liability",
-    body: "To the fullest extent permitted by Nigerian law, Zowkins Enterprise LTD is not liable for any indirect, incidental, special, or consequential losses arising from your use of the site, reliance on product information, service interruptions, payment failures, or delivery delays. Our total liability for any claim shall not exceed the amount you paid for the specific order in question.",
+    body: "To the fullest extent permitted by Nigerian law, Zowkins Enterprises Ltd is not liable for any indirect, incidental, special, or consequential losses arising from your use of the site, reliance on product information, service interruptions, payment failures, or delivery delays. Our total liability for any claim shall not exceed the amount you paid for the specific order in question.",
   },
   {
     title: "15. Changes to these terms",
@@ -90,7 +91,7 @@ export default function TermsPage() {
           <div className="mt-6 flex flex-wrap gap-3 text-sm text-white/80">
             <span className="rounded-full border border-white/15 bg-white/10 px-4 py-2">Last updated: {lastUpdated}</span>
             <span className="rounded-full border border-white/15 bg-white/10 px-4 py-2">Governing law: Nigeria</span>
-            <span className="rounded-full border border-white/15 bg-white/10 px-4 py-2">Zowkins Enterprise LTD</span>
+            <span className="rounded-full border border-white/15 bg-white/10 px-4 py-2">Zowkins Enterprises Ltd</span>
           </div>
         </section>
 
@@ -113,7 +114,7 @@ export default function TermsPage() {
             </p>
             <h2 className="mt-6 font-display text-2xl font-bold text-slate-900">Entire agreement</h2>
             <p className="mt-3 text-sm leading-7 text-slate-600">
-              These Terms of Service and our Privacy Policy constitute the entire agreement between you and Zowkins Enterprise LTD regarding your use of this site and supersede any prior agreements or understandings.
+              These Terms of Service and our Privacy Policy constitute the entire agreement between you and Zowkins Enterprises Ltd regarding your use of this site and supersede any prior agreements or understandings.
             </p>
             <h2 className="mt-6 font-display text-2xl font-bold text-slate-900">Contact us</h2>
             <p className="mt-3 text-sm leading-7 text-slate-600">
@@ -129,7 +130,7 @@ export default function TermsPage() {
             </p>
             <div className="mt-6 space-y-3 text-sm text-white/90">
               <p>Email: contact@zowkins.com</p>
-              <p>Phone: 07036359024</p>
+              <p>Phone: <a href={BUSINESS_PHONE_URL}>{BUSINESS_PHONE_DISPLAY}</a></p>
               <p>Address: Abuja</p>
               <p>Hours: Monday – Friday, 9:00 – 17:00</p>
             </div>
@@ -143,7 +144,7 @@ export default function TermsPage() {
         </section>
 
         <p className="mt-8 text-center text-xs text-slate-400">
-          © {new Date().getFullYear()} Zowkins Enterprise LTD. All rights reserved.{" "}
+          © {new Date().getFullYear()} Zowkins Enterprises Ltd. All rights reserved.{" "}
           ·{" "}
           <Link href="/privacy" className="underline hover:text-slate-600">
             Privacy Policy

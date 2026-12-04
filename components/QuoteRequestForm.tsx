@@ -91,14 +91,18 @@ export default function QuoteRequestForm({
   const [fieldErrors, setFieldErrors] = useState<
     Partial<Record<keyof QuoteFormState, string>>
   >({});
-  const [status, setStatus] = useState<"idle" | "sent">("idle");
+  const [status, setStatus] = useState<"idle" | "api-sent" | "whatsapp-opened">("idle");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
   const validate = () => {
     const newErrors: Partial<Record<keyof QuoteFormState, string>> = {};
-    const hasProduct = formData.products.some(
-      (product) => product.name.trim() && product.quantity.trim(),
+    const filledProducts = formData.products.filter(
+      (product) => product.name.trim() || product.quantity.trim(),
+    );
+    const hasValidProducts = filledProducts.length > 0 && filledProducts.every(
+      (product) => product.name.trim() && /^[1-9]\d*$/.test(product.quantity.trim()) &&
+        Number.isSafeInteger(Number(product.quantity)),
     );
 
     if (!formData.firstName.trim())
@@ -119,16 +123,14 @@ export default function QuoteRequestForm({
     if (!formData.postalCode.trim())
       newErrors.postalCode = "Postal code is required";
 
-    if (!hasProduct) {
-      setError("Please add at least one product with quantity.");
-    }
-
     setFieldErrors(newErrors);
-    const isValid = Object.keys(newErrors).length === 0 && hasProduct;
-    if (!isValid && !hasProduct) {
-      // already set error
+    const isValid = Object.keys(newErrors).length === 0 && hasValidProducts;
+    if (!hasValidProducts) {
+      setError("Enter a product name and a positive whole-number quantity for every product row.");
     } else if (!isValid) {
       setError("Please fix the errors in the form.");
+    } else {
+      setError("");
     }
 
     return isValid;
@@ -173,6 +175,7 @@ export default function QuoteRequestForm({
 
   const handleApiSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setStatus("idle");
     if (!validate()) return;
 
     setSubmitting(true);
@@ -205,8 +208,7 @@ export default function QuoteRequestForm({
         note: formData.note.trim() || undefined,
       });
 
-      setStatus("sent");
-      window.setTimeout(() => setStatus("idle"), 2500);
+      setStatus("api-sent");
       setFormData(emptyFormState);
     } catch (err) {
       setError(
@@ -218,12 +220,11 @@ export default function QuoteRequestForm({
   };
 
   const handleWhatsApp = () => {
+    setStatus("idle");
     if (!validate()) return;
 
     openWhatsApp();
-    setStatus("sent");
-    window.setTimeout(() => setStatus("idle"), 2500);
-    // setFormData(emptyFormState); // Don't clear form yet so they can see what they sent
+    setStatus("whatsapp-opened");
   };
 
   return (
@@ -238,8 +239,8 @@ export default function QuoteRequestForm({
       </h3>
       <p className="mt-2 text-sm leading-6 text-slate-300">{description}</p>
 
-      {status === "sent" ? (
-        <div className="mt-6 rounded-[1.5rem] border border-emerald-500/20 bg-emerald-500/10 p-4 text-emerald-50 shadow-[0_12px_30px_rgba(0,0,0,0.16)] animate-[fadeIn_0.4s_ease-out]">
+      {status !== "idle" ? (
+        <div role="status" className="mt-6 rounded-[1.5rem] border border-emerald-500/20 bg-emerald-500/10 p-4 text-emerald-50 shadow-[0_12px_30px_rgba(0,0,0,0.16)] animate-[fadeIn_0.4s_ease-out]">
           <div className="flex items-start gap-3">
             <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-emerald-600 text-white">
               <svg
@@ -258,11 +259,12 @@ export default function QuoteRequestForm({
             </div>
             <div>
               <p className="font-display text-lg font-bold text-white">
-                Quote request opened
+                {status === "api-sent" ? "Quote request submitted" : "Continue in WhatsApp"}
               </p>
               <p className="mt-1 text-sm leading-6 text-emerald-50/80">
-                Your request has been sent to the backend. You can still
-                continue on WhatsApp if you want.
+                {status === "api-sent"
+                  ? "Your request was accepted by the service. Contact us if you need to follow up."
+                  : "Review and send your message in WhatsApp. Opening WhatsApp does not submit this form."}
               </p>
             </div>
           </div>
@@ -376,6 +378,7 @@ export default function QuoteRequestForm({
         <div className="grid gap-4 md:grid-cols-2">
           <div className="grid gap-1 md:col-span-2">
             <input
+              aria-label="Street address"
               className={`rounded-2xl border bg-white/5 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-400 focus:bg-white/10 focus:ring-2 focus:ring-[#f3c74d]/20 ${
                 fieldErrors.street ? "border-rose-500/60" : "border-white/10"
               }`}
@@ -462,6 +465,7 @@ export default function QuoteRequestForm({
               className={`rounded-2xl border bg-white/5 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-400 focus:bg-white/10 focus:ring-2 focus:ring-[#f3c74d]/20 ${
                 fieldErrors.country ? "border-rose-500/60" : "border-white/10"
               }`}
+              aria-label="Country"
               placeholder="Country"
               value={formData.country}
               onChange={(event) => {
@@ -484,6 +488,7 @@ export default function QuoteRequestForm({
                   ? "border-rose-500/60"
                   : "border-white/10"
               }`}
+              aria-label="Postal code"
               placeholder="Postal code"
               value={formData.postalCode}
               onChange={(event) => {
@@ -533,7 +538,6 @@ export default function QuoteRequestForm({
                 </label>
                 <input
                   id={`quote-product-${index}`}
-                  aria-labelledby="quote-products-label"
                   className="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white outline-none transition placeholder:text-slate-400 focus:bg-white/10 focus:ring-2 focus:ring-[#f3c74d]/20"
                   placeholder={`Product ${index + 1}`}
                   value={product.name}
@@ -579,7 +583,7 @@ export default function QuoteRequestForm({
         />
 
         {error ? (
-          <p className="rounded-2xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">
+          <p role="alert" className="rounded-2xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">
             {error}
           </p>
         ) : null}
