@@ -5,7 +5,6 @@ import React, {
   useEffect,
   useMemo,
   useState,
-  useSyncExternalStore,
 } from "react";
 import Link from "next/link";
 import useEmblaCarousel from "embla-carousel-react";
@@ -73,8 +72,6 @@ const options: EmblaOptionsType = {
   breakpoints: { "(prefers-reduced-motion: reduce)": { duration: 0 } },
 };
 
-const getServerMountedSnapshot = () => false;
-
 interface HeroCarouselProps {
   initialHeroImages?: HeroImageSource[];
 }
@@ -96,38 +93,12 @@ export default function HeroCarousel({ initialHeroImages }: HeroCarouselProps) {
     Autoplay({
       delay: 8000,
       playOnInit: !prefersReducedMotion,
-      stopOnInteraction: true,
+      stopOnInteraction: prefersReducedMotion,
       stopOnMouseEnter: true,
       stopOnFocusIn: true,
     }),
   ], [prefersReducedMotion]);
   const [emblaRef, emblaApi] = useEmblaCarousel(options, autoplayPlugins);
-  const subscribeToAutoplay = useCallback((callback: () => void) => {
-    if (!emblaApi) return () => {};
-    let subscribed = true;
-    // Embla emits these events before its internal playing state is updated.
-    const notify = () => queueMicrotask(() => {
-      if (subscribed) callback();
-    });
-    emblaApi.on("autoplay:play", notify);
-    emblaApi.on("autoplay:stop", notify);
-    emblaApi.on("reInit", notify);
-    return () => {
-      subscribed = false;
-      emblaApi.off("autoplay:play", notify);
-      emblaApi.off("autoplay:stop", notify);
-      emblaApi.off("reInit", notify);
-    };
-  }, [emblaApi]);
-  const getAutoplaySnapshot = useCallback(
-    () => emblaApi?.plugins().autoplay?.isPlaying() ?? false,
-    [emblaApi],
-  );
-  const isPlaying = useSyncExternalStore(
-    subscribeToAutoplay,
-    getAutoplaySnapshot,
-    getServerMountedSnapshot,
-  );
 
   useEffect(() => {
     if ((initialHeroImages?.length ?? 0) > 0) {
@@ -171,8 +142,8 @@ export default function HeroCarousel({ initialHeroImages }: HeroCarouselProps) {
 
   const scrollTo = useCallback(
     (index: number) => {
-      emblaApi?.plugins().autoplay?.stop();
       emblaApi?.scrollTo(index);
+      emblaApi?.plugins().autoplay?.reset();
     },
     [emblaApi],
   );
@@ -284,18 +255,6 @@ export default function HeroCarousel({ initialHeroImages }: HeroCarouselProps) {
             />
           </button>
         ))}
-        <button
-          type="button"
-          onClick={() => {
-            const autoplay = emblaApi?.plugins().autoplay;
-            if (isPlaying) autoplay?.stop();
-            else autoplay?.play();
-          }}
-          className="ml-1 rounded-full px-2 py-1 text-xs font-semibold text-white transition hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400"
-          aria-label={isPlaying ? "Pause slideshow" : "Play slideshow"}
-        >
-          {isPlaying ? "Pause" : "Play"}
-        </button>
       </div>
     </div>
   );
