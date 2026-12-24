@@ -5,7 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://zowkins.com",
-  ),
+  ), 
   title: {
     default: "Zowkins Enterprises Ltd",
     template: "%s | Zowkins Enterprises Ltd",
