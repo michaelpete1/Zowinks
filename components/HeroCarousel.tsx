@@ -14,6 +14,7 @@ import Autoplay from "embla-carousel-autoplay";
 import { DEFAULT_HERO_IMAGES } from "../lib/hero-images";
 import { resolveImageSource } from "../lib/media";
 import FallbackImage from "./FallbackImage";
+import { useReducedMotion } from "../hooks/useReducedMotion";
 
 interface HeroSlide {
   img: string;
@@ -69,10 +70,9 @@ const heroTemplates: Omit<HeroSlide, "img">[] = [
 const options: EmblaOptionsType = {
   loop: true,
   align: "start",
+  breakpoints: { "(prefers-reduced-motion: reduce)": { duration: 0 } },
 };
 
-const subscribeToMount = () => () => {};
-const getMountedSnapshot = () => true;
 const getServerMountedSnapshot = () => false;
 
 interface HeroCarouselProps {
@@ -81,6 +81,7 @@ interface HeroCarouselProps {
 
 export default function HeroCarousel({ initialHeroImages }: HeroCarouselProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const prefersReducedMotion = useReducedMotion();
   const normalizeHeroImages = (input: unknown): HeroImageSource[] => {
     if (input == null || !Array.isArray(input)) return [];
     return input
@@ -91,19 +92,42 @@ export default function HeroCarousel({ initialHeroImages }: HeroCarouselProps) {
   const [heroImages, setHeroImages] = useState<HeroImageSource[]>(() =>
     normalizeHeroImages(initialHeroImages),
   );
-  const isMounted = useSyncExternalStore(
-    subscribeToMount,
-    getMountedSnapshot,
-    getServerMountedSnapshot,
-  );
-  const [emblaRef, emblaApi] = useEmblaCarousel(options, [
+  const autoplayPlugins = useMemo(() => [
     Autoplay({
-      delay: 7000,
+      delay: 8000,
+      playOnInit: !prefersReducedMotion,
       stopOnInteraction: true,
       stopOnMouseEnter: true,
       stopOnFocusIn: true,
     }),
-  ]);
+  ], [prefersReducedMotion]);
+  const [emblaRef, emblaApi] = useEmblaCarousel(options, autoplayPlugins);
+  const subscribeToAutoplay = useCallback((callback: () => void) => {
+    if (!emblaApi) return () => {};
+    let subscribed = true;
+    // Embla emits these events before its internal playing state is updated.
+    const notify = () => queueMicrotask(() => {
+      if (subscribed) callback();
+    });
+    emblaApi.on("autoplay:play", notify);
+    emblaApi.on("autoplay:stop", notify);
+    emblaApi.on("reInit", notify);
+    return () => {
+      subscribed = false;
+      emblaApi.off("autoplay:play", notify);
+      emblaApi.off("autoplay:stop", notify);
+      emblaApi.off("reInit", notify);
+    };
+  }, [emblaApi]);
+  const getAutoplaySnapshot = useCallback(
+    () => emblaApi?.plugins().autoplay?.isPlaying() ?? false,
+    [emblaApi],
+  );
+  const isPlaying = useSyncExternalStore(
+    subscribeToAutoplay,
+    getAutoplaySnapshot,
+    getServerMountedSnapshot,
+  );
 
   useEffect(() => {
     if ((initialHeroImages?.length ?? 0) > 0) {
@@ -147,6 +171,7 @@ export default function HeroCarousel({ initialHeroImages }: HeroCarouselProps) {
 
   const scrollTo = useCallback(
     (index: number) => {
+      emblaApi?.plugins().autoplay?.stop();
       emblaApi?.scrollTo(index);
     },
     [emblaApi],
@@ -164,29 +189,18 @@ export default function HeroCarousel({ initialHeroImages }: HeroCarouselProps) {
     };
   }, [emblaApi]);
 
-  if (!isMounted) {
-    // Return a simplified version during SSR to match initial HTML
-    return (
-      <div className="relative overflow-hidden bg-slate-900 min-h-[82svh] md:h-screen">
-        <div className="absolute inset-0">
-          <FallbackImage
-            src={heroSlides[0].img}
-            alt={heroSlides[0].title}
-            fallbackSrc={DEFAULT_HERO_IMAGES[0]}
-            className="absolute inset-0 h-full w-full object-cover object-[center_36%] brightness-[0.86] contrast-[1.03] saturate-[1.08]"
-            priority
-            fetchPriority="high"
-          />
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div className="embla relative overflow-hidden" ref={emblaRef}>
+    <div className="embla relative overflow-hidden" ref={emblaRef} role="region" aria-roledescription="carousel" aria-label="Featured collections">
       <div className="embla__container flex min-h-[82svh] md:h-screen">
         {heroSlides.map((slide, index) => (
-          <section key={index} className="relative flex-[0_0_100%]">
+          <section
+            key={index}
+            className="relative flex-[0_0_100%]"
+            aria-roledescription="slide"
+            aria-label={`${index + 1} of ${heroSlides.length}`}
+            aria-hidden={selectedIndex !== index}
+            inert={selectedIndex !== index}
+          >
             <div className="absolute inset-0">
               {slide.img ? (
                 <FallbackImage
@@ -216,20 +230,20 @@ export default function HeroCarousel({ initialHeroImages }: HeroCarouselProps) {
             </div>
             <div className="relative z-10 flex h-full items-center px-4 py-16 sm:py-20 md:px-8 md:py-24 lg:px-12 xl:px-16">
               <div className="max-w-2xl space-y-5 rounded-[2rem] border border-white/12 bg-[#050b16]/52 px-5 py-6 shadow-[0_22px_70px_rgba(0,0,0,0.3)] backdrop-blur-md animate-fade-in-up sm:space-y-6 sm:px-7 sm:py-7 md:px-8 md:py-8">
-                <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#f3c74d] drop-shadow-[0_2px_4px_rgba(0,0,0,0.55)] md:text-sm animate-fade-in-up delay-100 animate-text-reveal-word">
+                <p className="text-xs font-semibold uppercase tracking-[0.35em] text-[#f3c74d] drop-shadow-[0_2px_4px_rgba(0,0,0,0.55)] md:text-sm">
                   {slide.eyebrow}
                 </p>
-                <h1 className="font-display text-3xl font-bold leading-tight text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.7)] sm:text-4xl md:text-5xl lg:text-6xl animate-fade-in-up delay-200 animate-text-reveal-char">
+                <h1 className="font-display text-3xl font-bold leading-tight text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.7)] sm:text-4xl md:text-5xl lg:text-6xl">
                   {slide.title}
-                  <span className="block animate-fade-in-up delay-300 animate-text-reveal-word">{slide.subtitle}</span>
+                  <span className="block">{slide.subtitle}</span>
                 </h1>
-                <p className="max-w-xl text-sm leading-6 text-white/95 drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] sm:text-base sm:leading-7 md:text-lg animate-fade-in-up delay-400">
+                <p className="max-w-xl text-sm leading-6 text-white/95 drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] sm:text-base sm:leading-7 md:text-lg">
                   Premium IT procurement for business teams.
                 </p>
-                <p className="text-xs text-white/85 drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)] sm:text-sm animate-fade-in-up delay-500">
+                <p className="text-xs text-white/85 drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)] sm:text-sm">
                   Rated 4.9/5 for service.
                 </p>
-                <div className="flex flex-wrap gap-3 animate-fade-in-up delay-600">
+                <div className="flex flex-wrap gap-3">
                   <Link
                     href={slide.cta1Href}
                     className="rounded-lg bg-slate-900/80 px-5 py-3 text-sm font-semibold text-white shadow-[0_0_28px_rgba(11,29,59,0.22)] transition duration-150 ease-out hover:-translate-y-0.5 hover:bg-slate-800 active:scale-[0.98] backdrop-blur-sm sm:px-6"
@@ -255,17 +269,33 @@ export default function HeroCarousel({ initialHeroImages }: HeroCarouselProps) {
             key={index}
             type="button"
             onClick={() => scrollTo(index)}
-            className={`h-3 w-3 rounded-full border transition duration-150 ease-out focus:outline-none focus:ring-2 focus:ring-yellow-400 sm:h-3.5 sm:w-3.5 ${
-              selectedIndex === index
-                ? "border-yellow-400 bg-yellow-400 shadow-[0_0_18px_rgba(250,204,21,0.55)]"
-                : "border-white/25 bg-white/30 hover:bg-white/50 active:scale-95"
-            }`}
+            className="grid h-9 w-9 place-items-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-400"
             aria-label={`Go to slide ${index + 1}`}
             aria-current={selectedIndex === index ? "true" : "false"}
           >
             <span className="sr-only">{`Go to slide ${index + 1}`}</span>
+            <span
+              aria-hidden="true"
+              className={`h-3 w-3 rounded-full border transition-colors ${
+                selectedIndex === index
+                  ? "border-yellow-400 bg-yellow-400"
+                  : "border-white/25 bg-white/30"
+              }`}
+            />
           </button>
         ))}
+        <button
+          type="button"
+          onClick={() => {
+            const autoplay = emblaApi?.plugins().autoplay;
+            if (isPlaying) autoplay?.stop();
+            else autoplay?.play();
+          }}
+          className="ml-1 rounded-full px-2 py-1 text-xs font-semibold text-white transition hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400"
+          aria-label={isPlaying ? "Pause slideshow" : "Play slideshow"}
+        >
+          {isPlaying ? "Pause" : "Play"}
+        </button>
       </div>
     </div>
   );

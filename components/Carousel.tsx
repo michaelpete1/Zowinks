@@ -4,7 +4,6 @@ import { useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import useEmblaCarousel from "embla-carousel-react";
-import Autoplay from "embla-carousel-autoplay";
 
 interface CarouselProps {
   slides: Array<{
@@ -33,18 +32,9 @@ export default function Carousel({ slides, title, variant = "photo", titleClassN
       align: "start",
       breakpoints: {
         "(max-width: 768px)": { align: "start" },
+        "(prefers-reduced-motion: reduce)": { duration: 0 },
       },
     },
-    [
-      Autoplay({
-        delay: 2600,
-        jump: false,
-        playOnInit: true,
-        stopOnInteraction: false,
-        stopOnMouseEnter: false,
-        stopOnFocusIn: false,
-      }),
-    ],
   );
 
   const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
@@ -80,7 +70,7 @@ export default function Carousel({ slides, title, variant = "photo", titleClassN
                         alt={slide.title}
                         width={220}
                         height={120}
-                        className="h-14 w-auto max-w-full object-contain transition-transform duration-700 group-hover:scale-105 sm:h-20"
+                        className="h-14 w-auto max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.02] sm:h-20"
                       />
                     </div>
                     <div className="flex items-center justify-center gap-3 pt-3">
@@ -94,7 +84,7 @@ export default function Carousel({ slides, title, variant = "photo", titleClassN
                    <img
                       src={slide.img}
                       alt={slide.title}
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                       onError={(e) => {
                         (e.target as HTMLImageElement).src = "/desktop.jpg";
                       }}
@@ -118,7 +108,7 @@ export default function Carousel({ slides, title, variant = "photo", titleClassN
       <button
         type="button"
         onClick={scrollPrev}
-        className="absolute left-0 top-1/2 z-10 hidden h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/90 shadow-2xl backdrop-blur transition-all hover:shadow-3xl md:grid lg:h-14 lg:w-14"
+        className="absolute left-1 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 shadow-2xl backdrop-blur transition-shadow hover:shadow-3xl md:left-0 md:h-12 md:w-12 md:-translate-x-1/2 lg:h-14 lg:w-14"
         aria-label="Previous slides"
       >
         <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -133,7 +123,7 @@ export default function Carousel({ slides, title, variant = "photo", titleClassN
       <button
         type="button"
         onClick={scrollNext}
-        className="absolute right-0 top-1/2 z-10 hidden h-12 w-12 translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/90 shadow-2xl backdrop-blur transition-all hover:shadow-3xl md:grid lg:h-14 lg:w-14"
+        className="absolute right-1 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-white/90 shadow-2xl backdrop-blur transition-shadow hover:shadow-3xl md:right-0 md:h-12 md:w-12 md:translate-x-1/2 lg:h-14 lg:w-14"
         aria-label="Next slides"
       >
         <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useReducedMotion } from "../hooks/useReducedMotion";
 
 interface Props {
   /** Number of rotating lines — default 8 */
@@ -24,19 +25,16 @@ export default function RotaryLinesBackground({
 }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rafRef = useRef<number>(0);
-  const startTimeRef = useRef<number>(performance.now());
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
     if (prefersReducedMotion) return;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+    const startTime = performance.now();
 
     let W = 0;
     let H = 0;
@@ -48,7 +46,7 @@ export default function RotaryLinesBackground({
     };
 
     const draw = (timestamp: number) => {
-      const elapsed = (timestamp - startTimeRef.current) * 0.001 * speed;
+      const elapsed = (timestamp - startTime) * 0.001 * speed;
       ctx.clearRect(0, 0, W, H);
 
       const cx = W / 2;
@@ -127,7 +125,7 @@ export default function RotaryLinesBackground({
       cancelAnimationFrame(rafRef.current);
       ro.disconnect();
     };
-  }, [count, speed, color, opacity]);
+  }, [count, speed, color, opacity, prefersReducedMotion]);
 
   return (
     <canvas
