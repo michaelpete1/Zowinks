@@ -1,16 +1,17 @@
 import Link from "next/link";
 import Navbar from "../../components/NewNavbar";
+import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_URL } from "../../lib/contact";
 
-const lastUpdated = "July 2025";
+const lastUpdated = "3 December 2026";
 
 const sections = [
   {
     title: "1. Who we are",
-    body: "Zowkins Enterprise LTD is the data controller responsible for your personal information. We are an IT hardware procurement company located in Abuja, Nigeria. Contact: contact@zowkins.com.",
+    body: "Zowkins Enterprises Ltd is the data controller responsible for your personal information. We are an IT hardware procurement company located in Abuja, Nigeria. Contact: contact@zowkins.com.",
   },
   {
     title: "2. What information we collect",
-    body: "We collect: your full name, email address, phone number, delivery address, gender, and date of birth when you create a portal account or submit a quote; order history, product selections, and transaction amounts; OTP verification tokens (held in memory only, never stored); device and browser information needed to run the site; and messages you send us via email, contact forms, or WhatsApp.",
+    body: "We collect your name, email address and phone number when you create an account or submit a quote, and a delivery address when needed for an order or quote. The portal account form also asks for gender and optionally date of birth. We may collect order history, product selections, transaction amounts, device and browser information needed to run the site, and messages you send us via email, contact forms, or WhatsApp. Guest order and quote details may be linked to an account created later with the same email address.",
   },
   {
     title: "3. Why we collect it",
@@ -54,7 +55,7 @@ const sections = [
   },
   {
     title: "13. Security",
-    body: "We use industry-standard security measures including HTTPS encryption, JWT-based authentication, OTP email verification, token refresh mechanisms, and access controls to protect your data. OTP codes are held in component memory only and are never written to localStorage, URLs, or logs. No system is completely secure, and we cannot guarantee absolute security, but we take all reasonable steps to protect your information.",
+    body: "We use security measures including HTTPS encryption, authentication, email verification and access controls to protect your data. No system is completely secure, and we cannot guarantee absolute security.",
   },
   {
     title: "14. Children",
@@ -84,7 +85,7 @@ export default function PrivacyPage() {
               Privacy Policy
             </h1>
             <p className="text-sm leading-7 text-white/85 md:text-base">
-              This policy explains what personal data Zowkins Enterprise LTD collects, why we collect it, how we use and protect it, and your rights under Nigerian data protection law.
+              This policy explains what personal data Zowkins Enterprises Ltd collects, why we collect it, how we use and protect it, and your rights under Nigerian data protection law.
             </p>
           </div>
           <div className="mt-6 flex flex-wrap gap-3 text-sm text-white/80">
@@ -110,7 +111,7 @@ export default function PrivacyPage() {
           <article className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-[0_12px_30px_rgba(15,23,42,0.06)] md:p-8">
             <h2 className="font-display text-2xl font-bold text-slate-900">Data controller</h2>
             <p className="mt-3 text-sm leading-7 text-slate-600">
-              The data controller responsible for your personal information is Zowkins Enterprise LTD, Abuja, Nigeria. For all data-related requests, contact us at contact@zowkins.com.
+              The data controller responsible for your personal information is Zowkins Enterprises Ltd, Abuja, Nigeria. For all data-related requests, contact us at contact@zowkins.com.
             </p>
             <h2 className="mt-6 font-display text-2xl font-bold text-slate-900">Complaints</h2>
             <p className="mt-3 text-sm leading-7 text-slate-600">
@@ -134,7 +135,7 @@ export default function PrivacyPage() {
             </p>
             <div className="mt-6 space-y-3 text-sm text-white/90">
               <p>Email: contact@zowkins.com</p>
-              <p>Phone: 07036359024</p>
+              <p>Phone: <a href={BUSINESS_PHONE_URL}>{BUSINESS_PHONE_DISPLAY}</a></p>
               <p>Address: Abuja</p>
               <p>Hours: Monday – Friday, 9:00 – 17:00</p>
             </div>
@@ -148,7 +149,7 @@ export default function PrivacyPage() {
         </section>
 
         <p className="mt-8 text-center text-xs text-slate-400">
-          © {new Date().getFullYear()} Zowkins Enterprise LTD. All rights reserved.{" "}
+          © {new Date().getFullYear()} Zowkins Enterprises Ltd. All rights reserved.{" "}
           ·{" "}
           <Link href="/terms" className="underline hover:text-slate-600">
             Terms of Service

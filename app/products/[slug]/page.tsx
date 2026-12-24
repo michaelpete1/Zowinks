@@ -9,7 +9,7 @@ import {
   zowkinsApi,
   type ProductDetails,
 } from "../../../lib/zowkins-api";
-import { resolveImageSource } from "../../../lib/media";
+import { resolveApiMediaUrl } from "../../../lib/media";
 
 type ProductPageProps = {
   params: Promise<{
@@ -155,8 +155,6 @@ export async function generateMetadata({
 export default async function ProductPage({ params }: ProductPageProps) {
   const { slug } = await params;
   let product: ProductDetails;
-  let loadError: string | null = null;
-
   try {
     product = await zowkinsApi.getProductBySlug(slug);
   } catch (error) {
@@ -164,41 +162,37 @@ export default async function ProductPage({ params }: ProductPageProps) {
       notFound();
     }
 
-    loadError =
-      error instanceof Error
-        ? error.message
-        : "Unable to load product details right now.";
-
-    product = {
-      id: slug,
-      slug,
-      name: "Product details unavailable",
-      description:
-        "The product specification data could not be loaded from the backend right now.",
-      price: 0,
-      inStock: false,
-      visible: true,
-      images: ["/desktop.jpg"],
-      specs: null,
-      specifications: null,
-      category: "Unknown",
-      subcategory: "",
-      image: null,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    } as ProductDetails;
+    return (
+      <div className="min-h-screen bg-[linear-gradient(180deg,#050b16_0%,#07142a_48%,#0b1d3b_100%)] text-slate-100">
+        <Navbar />
+        <main className="mx-auto max-w-4xl px-4 py-12 md:px-8">
+          <h1 className="text-3xl font-bold text-white">Product details temporarily unavailable</h1>
+          <p className="mt-3 text-slate-300">
+            Please try again later or contact us for pricing and availability.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href="/products" className="rounded-full border border-white/10 px-5 py-3 text-sm font-semibold text-white">
+              Browse products
+            </Link>
+            <Link href="/contact" className="rounded-full bg-[#f3c74d] px-5 py-3 text-sm font-semibold text-[#050b16]">
+              Contact us
+            </Link>
+          </div>
+        </main>
+      </div>
+    );
   }
 
   const resolvedGallery = [
     ...(Array.isArray(product.images) ? product.images : []),
     product.image,
   ]
-    .map((entry) => resolveImageSource(entry, "/desktop.jpg"))
+    .map((entry) => resolveApiMediaUrl(entry))
     .map((src) => src.trim())
     .filter(Boolean);
 
   const gallery = Array.from(new Set(resolvedGallery));
-  const imageUrl = gallery[0] || "/desktop.jpg";
+  const imageUrl = gallery[0] || "/file.svg";
   const categoryLabel = getDisplayLabel(product.category, "Unknown");
   const subcategoryLabel = getDisplayLabel(product.subcategory, "");
   const cartSpec = subcategoryLabel || categoryLabel;
@@ -263,24 +257,14 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <div className="grid gap-6 lg:grid-cols-[1.12fr_0.88fr] xl:gap-8">
           <section className="min-w-0 space-y-6 lg:pt-2">
             <div className="overflow-hidden rounded-[2rem] border border-white/10 bg-[#0a1020] shadow-[0_20px_60px_rgba(0,0,0,0.22)]">
-              <ProductImageGallery
-                images={gallery}
-                alt={product.name}
-                badgeLabel={product.visible ? "Visible" : "Hidden"}
-              />
+              {gallery.length ? (
+                <ProductImageGallery images={gallery} alt={product.name} />
+              ) : (
+                <div className="grid min-h-[240px] place-items-center bg-[#081224] p-6 text-center text-sm text-slate-300 sm:min-h-[320px]">
+                  Product image not available. Contact us for details.
+                </div>
+              )}
             </div>
-
-            {loadError ? (
-              <div className="rounded-[1.5rem] border border-amber-200 bg-amber-50 px-5 py-4 text-amber-900">
-                <p className="text-sm font-semibold">
-                  Product details are temporarily unavailable.
-                </p>
-                <p className="mt-1 text-sm leading-6">
-                  {loadError}. The page is showing a fallback view until the
-                  backend responds again.
-                </p>
-              </div>
-            ) : null}
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="rounded-[1.4rem] border border-white/10 bg-white/5 p-4">
@@ -294,7 +278,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   Stock
                 </p>
                 <p className="mt-2 font-medium text-white">
-                  {product.inStock ? "Ready now" : "Out of stock"}
+                  {product.inStock ? "In stock" : "Out of stock"}
                 </p>
               </div>
             </div>
@@ -337,7 +321,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <div className="rounded-[2rem] border border-white/10 bg-[#0a1020] px-5 py-6 shadow-[0_20px_60px_rgba(0,0,0,0.22)] sm:px-6 sm:py-7 md:px-8 md:py-8">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex rounded-full border border-[#f3c74d]/25 bg-[#f3c74d]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#f3c74d]">
-                  Product details Product details
+                  Product details
                 </span>
                 <span className="inline-flex rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/65">
                   {categoryLabel}
@@ -373,7 +357,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                     Stock
                   </p>
                   <p className="mt-2 text-xl font-bold text-white sm:text-2xl">
-                    {product.inStock ? "Ready now" : "Out of stock"}
+                    {product.inStock ? "In stock" : "Out of stock"}
                   </p>
                 </div>
               </div>
@@ -444,7 +428,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
                     </div>
                   </div>
                 </div>
-              ) : null}
+              ) : (
+                <p className="mt-6 text-sm text-slate-300">
+                  Warranty details are not listed. <Link href="/contact" className="text-[#f3c74d] underline">Contact us</Link> to confirm warranty and availability.
+                </p>
+              )}
             </div>
           </aside>
         </div>

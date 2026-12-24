@@ -33,6 +33,7 @@ export default async function Accessories() {
   let products: ProductDetails[] = [];
   let categoryName = "Accessories";
   let activeCategory: CategoryListItem | undefined;
+  let loadError = false;
 
   try {
     const response = await zowkinsApi.listCategories({ limit: 100 });
@@ -56,7 +57,7 @@ export default async function Accessories() {
       products = response.products || [];
     }
   } catch {
-    // Category not in DB yet - fallback is handled by UI
+    loadError = true;
   }
 
   return (
@@ -78,8 +79,8 @@ export default async function Accessories() {
                 Practical accessories for modern workstations.
               </h1>
               <p className="max-w-2xl text-lg leading-7 text-slate-300">
-                From docking stations to keyboards, our accessories category
-                covers the hardware that keeps teams productive every day.
+                Explore listed accessories or request a quote for the hardware
+                your team needs. Availability is confirmed with your quote.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link
@@ -102,11 +103,11 @@ export default async function Accessories() {
               items={[
                 {
                   label: "Category",
-                  value: `${activeCategory?.subcategories?.length || 0} groups`,
+                  value: loadError ? "Unavailable" : `${activeCategory?.subcategories?.length || 0} groups`,
                 },
                 {
                   label: "Products",
-                  value: `${activeCategory?.productsCount || 0} items`,
+                  value: loadError ? "Unavailable" : `${activeCategory?.productsCount ?? products.length} items`,
                 },
                 { label: "Ordering", value: "Bulk procurement" },
               ]}
@@ -188,14 +189,15 @@ export default async function Accessories() {
           ) : (
             <div className="rounded-[2rem] border border-dashed border-white/15 bg-[#0a1020] p-12 text-center">
               <p className="text-slate-400">
-                No items found under &quot;{categoryName}&quot; yet. Try another
-                category or browse the full catalog.
+                {loadError
+                  ? "We could not load accessories right now. Please try again or request a quote."
+                  : `No items are currently listed under "${categoryName}". Contact us to ask about availability.`}
               </p>
               <Link
-                href="/categories"
+                href="/request-quote"
                 className="mt-4 inline-block font-semibold text-[#f3c74d] hover:underline"
               >
-                Browse categories &rarr;
+                Request a quote &rarr;
               </Link>
             </div>
           )}

@@ -86,8 +86,6 @@ export default function HomepageCategoriesSection() {
   }, []);
 
   useEffect(() => {
-    if (!isVisible) return;
-
     let alive = true;
 
     async function loadCategories() {
@@ -117,7 +115,7 @@ export default function HomepageCategoriesSection() {
     return () => {
       alive = false;
     };
-  }, [isVisible]);
+  }, []);
 
   const updateScrollState = () => {
     const el = carouselRef.current;

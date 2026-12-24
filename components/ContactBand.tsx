@@ -4,6 +4,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_URL } from "../lib/contact";
 
 const hiddenPaths = ["/admin"];
 
@@ -13,8 +14,8 @@ const officeMapsUrl =
 const contacts = [
   {
     label: "Phone",
-    value: "07036359024",
-    href: "tel:07036359024",
+    value: BUSINESS_PHONE_DISPLAY,
+    href: BUSINESS_PHONE_URL,
     icon: (
       <svg
         viewBox="0 0 24 24"

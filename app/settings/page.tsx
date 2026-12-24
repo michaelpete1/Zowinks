@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getAppSettings } from "../../lib/app-settings";
 import { WHATSAPP_MESSAGE_URL } from "../../lib/whatsapp";
+import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_URL } from "../../lib/contact";
 
 export const metadata: Metadata = {
   title: "App Settings",
@@ -81,9 +82,9 @@ export default async function AppSettingsPage() {
                   </p>
                   <a
                     className="mt-2 block text-sm font-semibold text-white"
-                    href={`tel:${app.phoneNumber}`}
+                    href={BUSINESS_PHONE_URL}
                   >
-                    {app.phoneNumber}
+                    {BUSINESS_PHONE_DISPLAY}
                   </a>
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
@@ -96,7 +97,7 @@ export default async function AppSettingsPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    {app.whatsAppNumber}
+                    {BUSINESS_PHONE_DISPLAY}
                   </a>
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-black/20 p-4">
@@ -151,7 +152,7 @@ export default async function AppSettingsPage() {
               WhatsApp
             </a>
             <a
-              href={`tel:${app.phoneNumber}`}
+              href={BUSINESS_PHONE_URL}
               className="flex items-center justify-center gap-2 rounded-2xl border border-white/10 bg-black/20 px-5 py-4 text-sm font-semibold text-white transition hover:border-[#f3c74d]/40 hover:bg-white/10"
             >
               Call Us

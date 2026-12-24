@@ -5,6 +5,12 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { zowkinsApi, DeliveryAddress, PortalUser, ApiError } from "../../../../lib/zowkins-api";
 
+function formatRetryLabel(remaining: number) {
+  const mins = Math.floor(remaining / 60);
+  const secs = remaining % 60;
+  return mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
+}
+
 export default function PortalQuoteRequestPage() {
   const router = useRouter();
 
@@ -50,15 +56,12 @@ export default function PortalQuoteRequestPage() {
 
   // Rate-limit countdown
   useEffect(() => {
-    if (!retryUntil) { setRetryLabel(null); return; }
+    if (!retryUntil) return;
     const tick = () => {
       const remaining = Math.max(0, Math.ceil((retryUntil - Date.now()) / 1000));
       if (remaining <= 0) { setRetryLabel(null); setRetryUntil(null); return; }
-      const mins = Math.floor(remaining / 60);
-      const secs = remaining % 60;
-      setRetryLabel(mins > 0 ? `${mins}m ${secs}s` : `${secs}s`);
+      setRetryLabel(formatRetryLabel(remaining));
     };
-    tick();
     const id = window.setInterval(tick, 1000);
     return () => clearInterval(id);
   }, [retryUntil]);
@@ -99,6 +102,7 @@ export default function PortalQuoteRequestPage() {
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Failed to submit quote request";
       if (err instanceof ApiError && err.status === 429 && typeof err.retryAfter === "number") {
+        setRetryLabel(formatRetryLabel(Math.max(0, Math.ceil(err.retryAfter))));
         setRetryUntil(Date.now() + err.retryAfter * 1000);
       }
       setError(msg);

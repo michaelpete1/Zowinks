@@ -1,1 +1,3 @@
-export const WHATSAPP_MESSAGE_URL = "https://wa.me/message/YUAKX6YJ47Y4N1";
+import { BUSINESS_PHONE_E164 } from "./contact";
+
+export const WHATSAPP_MESSAGE_URL = `https://wa.me/${BUSINESS_PHONE_E164.slice(1)}`;

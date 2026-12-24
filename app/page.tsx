@@ -6,9 +6,10 @@ import HomepageCategoriesSection from "../components/HomepageCategoriesSection";
 import FeaturedProductsSection from "../components/FeaturedProductsSection";
 import AnimatedBackground from "../components/AnimatedBackground";
 import { getAppSettings } from "../lib/app-settings";
+import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_URL } from "../lib/contact";
 
 export const metadata: Metadata = {
-  title: "Zowkins Enterprise",
+  title: "Zowkins Enterprises Ltd",
   description:
     "Business laptops, desktops, accessories, and trusted supplier brands for modern teams.",
 };
@@ -18,15 +19,12 @@ export const revalidate = 60;
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "Zowkins Enterprise",
+  name: "Zowkins Enterprises Ltd",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://zowkins.com",
   logo: `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://zowkins.com"}/icon.png`,
   description:
     "Business laptops, desktops, accessories, and IT procurement solutions for modern teams.",
 };
-
-const officeMapsUrl =
-  "https://www.google.com/maps/search/?api=1&query=Abuja";
 
 const valueProps = [
   {
@@ -333,7 +331,7 @@ export default async function Home() {
 
               <div className="mt-6 grid gap-4 md:grid-cols-3">
                 <a
-                  href="tel:07036359024"
+                  href={BUSINESS_PHONE_URL}
                   className="group flex items-center gap-4 rounded-[1.35rem] border border-white/10 bg-white/5 p-4 transition-transform duration-300 hover:-translate-y-1 hover:bg-white/[0.08] animate-stagger-in delay-200 hover:animate-pulse-glow"
                 >
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(180deg,#0b1d3b_0%,#12386a_100%)] text-white shadow-[0_10px_24px_rgba(11,29,59,0.28)] animate-scale-in">
@@ -354,7 +352,7 @@ export default async function Home() {
                       Phone
                     </p>
                     <p className="mt-1 text-sm font-semibold text-white md:text-base animate-fade-in-right delay-200">
-                      07036359024
+                      {BUSINESS_PHONE_DISPLAY}
                     </p>
                   </div>
                 </a>
@@ -387,10 +385,8 @@ export default async function Home() {
                   </div>
                 </a>
 
-                <a
-                  href={officeMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/contact"
                   className="group flex items-start gap-4 rounded-[1.35rem] border border-white/10 bg-white/5 p-4 transition-transform duration-300 hover:-translate-y-1 hover:bg-white/[0.08] animate-stagger-in delay-400 hover:animate-pulse-glow"
                 >
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(180deg,#0b1d3b_0%,#f3c74d_100%)] text-white shadow-[0_10px_24px_rgba(11,29,59,0.28)] animate-scale-in delay-100">
@@ -409,13 +405,13 @@ export default async function Home() {
                   </span>
                   <div className="min-w-0">
                     <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/55 sm:tracking-[0.28em] animate-fade-in-right delay-100">
-                      Address
+                      Operating location
                     </p>
                     <p className="mt-1 text-sm font-semibold text-white md:text-base animate-fade-in-right delay-200">
                       Abuja
                     </p>
                   </div>
-                </a>
+                </Link>
               </div>
             </div>
           </div>

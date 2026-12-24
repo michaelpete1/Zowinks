@@ -5,7 +5,7 @@ import RotaryLinesBackground from "../../components/RotaryLinesBackground";
 
 export const metadata: Metadata = {
   title: "Trusted Suppliers",
-  description: "Browse the brands and suppliers Zowkins Enterprise stocks and sources from.",
+  description: "Browse the brands and suppliers Zowkins Enterprises Ltd stocks and sources from.",
 };
 
 const suppliers = [

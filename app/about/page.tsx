@@ -9,13 +9,13 @@ import { getAppSettings } from "../../lib/app-settings";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about Zowkins Enterprise LTD and our business IT procurement approach.",
+    "Learn about Zowkins Enterprises Ltd and our business IT procurement approach.",
 };
 
 export const revalidate = 60;
 
 const metrics = [
-  { label: "Authorized supply", value: "Genuine stock" },
+  { label: "Procurement", value: "Hardware sourcing" },
   { label: "Response time", value: "Within 24h" },
   { label: "Delivery scope", value: "Local and regional" },
 ];
@@ -116,9 +116,7 @@ export default async function About() {
                       Support
                     </p>
                     <p className="mt-1 text-sm font-semibold">
-                      {app.status.portal === "online"
-                        ? "Live support available"
-                        : "Support available"}
+                      Support enquiries
                     </p>
                   </div>
                   <div className="rounded-[1.25rem] bg-white/10 px-4 py-4 backdrop-blur-sm">
@@ -291,6 +289,18 @@ export default async function About() {
               </div>
             ))}
           </div>
+        </section>
+
+        <section className="mt-10 rounded-[2rem] border border-white/10 bg-[#0a1020] p-6 md:p-10">
+          <p className="text-xs uppercase tracking-[0.3em] text-[#f3c74d]">Business and institutional enquiries</p>
+          <h2 className="mt-3 font-display text-2xl font-bold text-white md:text-3xl">Planning a procurement?</h2>
+          <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-300">
+            Tell us the products or specifications you need, quantities, delivery location and preferred timeline.
+            You can also ask us to confirm pricing, availability, warranty and delivery details before ordering.
+          </p>
+          <Link href="/request-quote" className="mt-5 inline-flex rounded-full bg-[#f3c74d] px-5 py-3 text-sm font-semibold text-[#050b16] transition hover:bg-[#e4b935]">
+            Request a quote
+          </Link>
         </section>
       </main>
       </div>

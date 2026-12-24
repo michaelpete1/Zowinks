@@ -1,4 +1,5 @@
 import { ZOWKINS_API_BASE, ApiError } from "./zowkins-api";
+import { BUSINESS_PHONE_E164 } from "./contact";
 
 const SERVER_ZOWKINS_API_BASE =
   process.env.ZOWKINS_UPSTREAM_API_BASE || "https://zowkins-api-prod.netlify.app/v1";
@@ -42,10 +43,10 @@ export type AppSettingsResponse = {
 };
 
 const fallback: App = {
-  name: "Zowkins Enterprise",
+  name: "Zowkins Enterprises Ltd",
   address: "Abuja",
-  phoneNumber: "07036359024",
-  whatsAppNumber: "08064667917",
+  phoneNumber: BUSINESS_PHONE_E164,
+  whatsAppNumber: BUSINESS_PHONE_E164,
   email: "contact@zowkins.com",
   status: {
     portal: "online",
@@ -70,6 +71,7 @@ function normalizeApp(input: Partial<App> | null | undefined): App {
   return {
     ...fallback,
     ...(input ?? {}),
+    name: fallback.name,
     address,
     status: {
       ...fallback.status,

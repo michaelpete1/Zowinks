@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import NewNavbar from "../../components/NewNavbar";
 import QuoteRequestForm from "../../components/QuoteRequestForm";
 import { WHATSAPP_MESSAGE_URL } from "../../lib/whatsapp";
+import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_URL } from "../../lib/contact";
 
 const infoCards = [
   {
@@ -15,8 +16,9 @@ const infoCards = [
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
       </svg>
     ),
-    label: "Address",
+    label: "Operating location",
     value: "Abuja",
+    sub: "Please contact us before arranging a visit",
     color: "#f3c74d",
   },
   {
@@ -26,9 +28,9 @@ const infoCards = [
       </svg>
     ),
     label: "Phone",
-    value: "07036359024",
+    value: BUSINESS_PHONE_DISPLAY,
     sub: "Call us directly",
-    href: "tel:07036359024",
+    href: BUSINESS_PHONE_URL,
     color: "#5ab214",
   },
   {
@@ -114,7 +116,7 @@ export default function ContactPage() {
           <div className="absolute inset-0">
             <Image
               src="/heroimage1.jpg"
-              alt="Zowkins office"
+              alt=""
               fill
               priority
               className="object-cover object-center"
@@ -153,7 +155,7 @@ export default function ContactPage() {
                   Chat on WhatsApp
                 </a>
                 <a
-                  href="tel:07036359024"
+                  href={BUSINESS_PHONE_URL}
                   className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:border-[#f3c74d]/40 hover:text-[#f3c74d] hover:-translate-y-0.5 active:scale-95"
                 >
                   Call us
@@ -222,20 +224,13 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Map + socials */}
+          {/* Location + socials */}
           <div className="flex flex-col gap-6">
-            {/* Map */}
-            <div className="overflow-hidden rounded-[2rem] border border-white/8 shadow-[0_20px_50px_rgba(0,0,0,0.25)]" style={{ minHeight: 280 }}>
-              <iframe
-                title="Zowkins location"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3940.0!2d7.4898!3d9.0765!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x104e0ba6a5b5b5b5%3A0x0!2sWuse+Zone+3%2C+Abuja%2C+FCT%2C+Nigeria!5e0!3m2!1sen!2sng!4v1700000000000"
-                width="100%"
-                height="280"
-                style={{ border: 0, display: "block" }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
+            <div className="rounded-[2rem] border border-white/8 bg-[#07131f] p-6 shadow-[0_20px_50px_rgba(0,0,0,0.25)]">
+              <h2 className="text-xl font-bold text-white">Operating location</h2>
+              <p className="mt-2 text-sm leading-6 text-slate-300">
+                We operate from Abuja, Nigeria. Please contact us to discuss your requirements; this is not a walk-in office address.
+              </p>
             </div>
 
             {/* Social links */}

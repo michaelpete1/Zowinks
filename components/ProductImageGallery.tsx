@@ -86,6 +86,7 @@ export default function ProductImageGallery({
                   <FallbackImage
                     src={src}
                     alt={alt}
+                    fallbackSrc="/file.svg"
                     className="absolute inset-0 h-full w-full object-cover"
                     loading={index === 0 ? "eager" : "lazy"}
                     fetchPriority={index === 0 ? "high" : "low"}
@@ -151,6 +152,7 @@ export default function ProductImageGallery({
                   <FallbackImage
                     src={src}
                     alt={alt}
+                    fallbackSrc="/file.svg"
                     className="absolute inset-0 h-full w-full object-cover"
                     loading="lazy"
                     fetchPriority="low"
