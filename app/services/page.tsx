@@ -4,11 +4,9 @@ import Link from "next/link";
 import Navbar from "../../components/NewNavbar";
 import InfoStrip from "../../components/InfoStrip";
 import RotaryLinesBackground from "../../components/RotaryLinesBackground";
+import { pageMetadata } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Services",
-  description: "Discover sourcing, delivery, support, and procurement services for business clients.",
-};
+export const metadata: Metadata = pageMetadata("Services", "Discover sourcing, delivery, support, and procurement services for business clients.", "/services");
 
 const services = [
   {
@@ -186,4 +184,3 @@ export default function ServicesPage() {
     </div>
   );
 }
-

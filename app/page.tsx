@@ -7,19 +7,20 @@ import FeaturedProductsSection from "../components/FeaturedProductsSection";
 import AnimatedBackground from "../components/AnimatedBackground";
 import { getAppSettings } from "../lib/app-settings";
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_URL } from "../lib/contact";
+import { COMPANY_NAME, pageMetadata } from "../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Zowkins Enterprises Ltd",
-  description:
-    "Business laptops, desktops, accessories, and trusted supplier brands for modern teams.",
-};
+export const metadata: Metadata = pageMetadata(
+  COMPANY_NAME,
+  "Business laptops, desktops, accessories, and trusted supplier brands for modern teams.",
+  "/",
+);
 
 export const revalidate = 60;
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "Zowkins Enterprises Ltd",
+  name: COMPANY_NAME,
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://zowkins.com",
   logo: `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://zowkins.com"}/icon.png`,
   description:

@@ -52,8 +52,8 @@ const infoCards = [
       </svg>
     ),
     label: "Hours",
-    value: "Mon – Fri, 9:00 – 17:00",
-    sub: "West Africa Time (WAT)",
+    value: "Contact us for support hours",
+    sub: "Hours to be confirmed",
     color: "#5ab214",
   },
 ];

@@ -3,11 +3,9 @@ import Link from "next/link";
 import { getAppSettings } from "../../lib/app-settings";
 import { WHATSAPP_MESSAGE_URL } from "../../lib/whatsapp";
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_URL } from "../../lib/contact";
+import { pageMetadata } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "App Settings",
-  description: "Application information and contact details.",
-};
+export const metadata: Metadata = pageMetadata("Company Information", "Application information and contact details.", "/settings");
 
 export const revalidate = 60;
 

@@ -2,28 +2,26 @@ import type { Metadata } from "next";
 import Navbar from "../../components/NewNavbar";
 import Carousel from "../../components/Carousel";
 import RotaryLinesBackground from "../../components/RotaryLinesBackground";
+import { pageMetadata } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Trusted Suppliers",
-  description: "Browse the brands and suppliers Zowkins Enterprises Ltd stocks and sources from.",
-};
+export const metadata: Metadata = pageMetadata("Supplier Brands", "Browse IT brands sourced by Zowkins Enterprise Ltd.", "/suppliers");
 
 const suppliers = [
   {
     title: "HP",
-    img: "/New%20Badges%20HP%20Amplify%20H2fy25-Membership_Business%20Partner.png",
+    img: "/hplogo.jpg",
     href: "/laptops/hp",
     category: "Laptops",
   },
   {
     title: "Dell",
-    img: "/DT_AuthorizedPartner_Blue.jpg.jpeg",
+    img: "/delllogo.jpg",
     href: "/laptops/dell",
     category: "Laptops",
   },
   {
     title: "Lenovo",
-    img: "/Lenovo360_Emblem_Authorized.webp",
+    img: "/lenovologo.jpg",
     href: "/laptops/lenovo",
     category: "Laptops",
   },

@@ -4,12 +4,9 @@ import Link from "next/link";
 import Navbar from "../../components/NewNavbar";
 import QuoteRequestForm from "../../components/QuoteRequestForm";
 import { getAppSettings } from "../../lib/app-settings";
+import { pageMetadata } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Request Bulk Quote",
-  description:
-    "Request a bulk quote for laptops, desktops, accessories, and bulk IT orders from Zowkins Enterprises Ltd.",
-};
+export const metadata: Metadata = pageMetadata("Request Bulk Quote", "Request a bulk quote for laptops, desktops and accessories from Zowkins Enterprise Ltd.", "/full-quote-bill");
 
 export const revalidate = 60;
 

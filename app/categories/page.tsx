@@ -6,12 +6,9 @@ import RotaryLinesBackground from "../../components/RotaryLinesBackground";
 import { zowkinsApi, type CategoryListItem } from "../../lib/zowkins-api";
 import { resolveImageSource } from "../../lib/media";
 import { formatDisplayName } from "../../lib/display-name";
+import { pageMetadata } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Categories",
-  description:
-    "Browse visible categories and open a category to view its products.",
-};
+export const metadata: Metadata = pageMetadata("Categories", "Browse IT equipment categories and their products.", "/categories");
 
 export const revalidate = 60;
 

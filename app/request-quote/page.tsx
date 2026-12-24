@@ -4,11 +4,9 @@ import Link from "next/link";
 import Navbar from "../../components/NewNavbar";
 import QuoteRequestForm from "../../components/QuoteRequestForm";
 import { getAppSettings } from "../../lib/app-settings";
+import { pageMetadata } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Request a Quote",
-  description: "Request pricing for laptops, desktops, accessories, and bulk IT orders from Zowkins Enterprises Ltd.",
-};
+export const metadata: Metadata = pageMetadata("Request a Quote", "Request pricing for laptops, desktops, accessories, and bulk IT orders from Zowkins Enterprise Ltd.", "/request-quote");
 
 export const revalidate = 60;
 
@@ -48,8 +46,8 @@ export default async function RequestQuotePage() {
                 <div className="grid gap-4 sm:grid-cols-2 lg:max-w-3xl">
                   <div className="rounded-[1.25rem] bg-white/6 p-5 backdrop-blur-sm">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-cyan-200">Hours</p>
-                    <p className="mt-2 text-sm font-semibold text-white">Monday to Friday</p>
-                    <p className="mt-1 text-sm text-slate-300">9:00 to 17:00</p>
+                    <p className="mt-2 text-sm font-semibold text-white">Contact us for support hours</p>
+                    <p className="mt-1 text-sm text-slate-300">Hours to be confirmed</p>
                   </div>
                   <div className="rounded-[1.25rem] bg-white/6 p-5 backdrop-blur-sm">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-cyan-200">Response</p>

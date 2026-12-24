@@ -13,11 +13,9 @@ import {
 import { formatPrice } from "../../lib/catalog";
 import { resolveImageSource } from "../../lib/media";
 import { formatDisplayName } from "../../lib/display-name";
+import { pageMetadata } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Accessories",
-  description: "Browse docks, keyboards, mice, printers, and other business accessories.",
-};
+export const metadata: Metadata = pageMetadata("Accessories", "Browse docks, keyboards, mice, printers, and other business accessories.", "/accessories");
 
 export const revalidate = 60;
 

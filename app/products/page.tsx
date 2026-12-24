@@ -12,12 +12,9 @@ import { PRODUCT_BRANDS } from "../../lib/brands";
 import { compactProductTitle, formatDisplayName } from "../../lib/display-name";
 import { resolveImageSource } from "../../lib/media";
 import { WHATSAPP_MESSAGE_URL } from "../../lib/whatsapp";
+import { pageMetadata } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Products",
-  description:
-    "Browse business laptops, desktops, accessories, and product collections from Zowkins Enterprises Ltd.",
-};
+export const metadata: Metadata = pageMetadata("Products", "Browse business laptops, desktops, accessories, and product collections from Zowkins Enterprise Ltd.", "/products");
 
 export const revalidate = 60;
 

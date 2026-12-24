@@ -1,7 +1,7 @@
 export default function Head() {
   return (
     <>
-      <title>Order Form | Zowkins Enterprises Ltd</title>
+      <title>Order Form | Zowkins Enterprise Ltd</title>
       <meta name="robots" content="noindex, nofollow" />
       <meta
         name="description"

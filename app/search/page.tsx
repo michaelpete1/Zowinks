@@ -3,6 +3,9 @@ import Image from "next/image";
 import Navbar from "../../components/NewNavbar";
 import { searchCatalog } from "../../lib/catalog";
 import type { CatalogItem } from "../../lib/catalog";
+import { pageMetadata } from "../../lib/seo";
+
+export const metadata = pageMetadata("Search Products", "Search the Zowkins Enterprise Ltd product catalogue.", "/search");
 
 type SearchPageProps = {
   searchParams?: Promise<{

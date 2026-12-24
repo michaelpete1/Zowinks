@@ -855,6 +855,11 @@ const normalizeProducts = (
     .filter((product): product is ProductDetails => Boolean(product?.id));
 };
 
+// This test record is still present in the upstream catalogue. Keep it hidden
+// from public pages until it has been unpublished in the backend.
+const isPublicProduct = (product: ProductDetails) =>
+  product.id !== "6ae0bf7a021d8230ca3f23cd";
+
 const extractCategoryPayload = (
   response: unknown,
 ): (AdminCategory & { _id?: string }) | null => {
@@ -1732,7 +1737,9 @@ export const zowkinsApi = {
       { next: { revalidate: 30 } },
     ).then((response) => ({
       ...response,
-      products: Array.isArray(response.products) ? normalizeProducts(response.products) : [],
+      products: Array.isArray(response.products)
+        ? normalizeProducts(response.products).filter(isPublicProduct)
+        : [],
     }));
   },
   createPortalAccount(payload: PortalCreateAccountInput) {
@@ -1806,7 +1813,11 @@ export const zowkinsApi = {
   getProductBySlug(slug: string) {
     return apiRequest<ProductDetails>(`/products/${encodeURIComponent(slug)}`, {
       cache: "no-store",
-    }).then((product) => normalizeProduct(product as ProductDetails & { _id?: string }));
+    }).then((product) => {
+      const normalized = normalizeProduct(product as ProductDetails & { _id?: string });
+      if (!isPublicProduct(normalized)) throw new ApiError("Product not found", 404);
+      return normalized;
+    });
   },
   getPortalMe(token: string) {
     return apiRequest<PortalUser>("/portal/users/me", {
