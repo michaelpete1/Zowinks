@@ -43,7 +43,7 @@ export type AppSettingsResponse = {
 };
 
 const fallback: App = {
-  name: "Zowkins Enterprises Ltd",
+  name: "Zowkins Enterprise Ltd",
   address: "Abuja",
   phoneNumber: BUSINESS_PHONE_E164,
   whatsAppNumber: BUSINESS_PHONE_E164,

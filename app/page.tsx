@@ -7,19 +7,20 @@ import FeaturedProductsSection from "../components/FeaturedProductsSection";
 import AnimatedBackground from "../components/AnimatedBackground";
 import { getAppSettings } from "../lib/app-settings";
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_URL } from "../lib/contact";
+import { COMPANY_NAME, pageMetadata } from "../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Zowkins Enterprises Ltd",
-  description:
-    "Business laptops, desktops, accessories, and trusted supplier brands for modern teams.",
-};
+export const metadata: Metadata = pageMetadata(
+  COMPANY_NAME,
+  "Business laptops, desktops, accessories, and trusted supplier brands for modern teams.",
+  "/",
+);
 
 export const revalidate = 60;
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "Zowkins Enterprises Ltd",
+  name: COMPANY_NAME,
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://zowkins.com",
   logo: `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://zowkins.com"}/icon.png`,
   description:
@@ -212,7 +213,7 @@ export default async function Home() {
   return (
     <div className="relative min-h-screen overflow-hidden bg-[linear-gradient(180deg,#050b16_0%,#07142a_48%,#0b1d3b_100%)] text-slate-100">
       {/* Animated particle network — canvas fills the full page */}
-      <AnimatedBackground count={60} linkDistance={145} />
+      <AnimatedBackground count={32} linkDistance={145} />
       <div className="relative z-10">
         <script
           type="application/ld+json"
@@ -237,14 +238,14 @@ export default async function Home() {
                 className="flex items-start gap-4 rounded-[1.35rem] border border-white/10 bg-[linear-gradient(180deg,rgba(10,16,32,0.98),rgba(7,12,24,0.98))] p-4 shadow-[0_12px_28px_rgba(0,0,0,0.22)] animate-fade-in-up"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[linear-gradient(180deg,#0b1d3b_0%,#f3c74d_100%)] text-white shadow-[0_10px_24px_rgba(11,29,59,0.22)] animate-scale-in">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[linear-gradient(180deg,#0b1d3b_0%,#f3c74d_100%)] text-white shadow-[0_10px_24px_rgba(11,29,59,0.22)]">
                   {getTrustIcon(item.icon)}
                 </span>
                 <div>
-                  <h3 className="font-display text-base font-bold text-white animate-fade-in-right delay-100">
+                  <h3 className="font-display text-base font-bold text-white">
                     {item.title}
                   </h3>
-                  <p className="mt-1 text-sm leading-6 text-slate-300 animate-fade-in-right delay-200">
+                  <p className="mt-1 text-sm leading-6 text-slate-300">
                     {item.body}
                   </p>
                 </div>
@@ -282,22 +283,22 @@ export default async function Home() {
                     style={{ animationDelay: `${index * 120}ms` }}
                   >
                     <div
-                      className={`mx-auto mb-4 grid h-12 w-12 place-items-center rounded-2xl ${tone.badge} animate-scale-in delay-100`}
+                      className={`mx-auto mb-4 grid h-12 w-12 place-items-center rounded-2xl ${tone.badge}`}
                     >
                       <span className="scale-105">
                         {getValueIcon(card.title)}
                       </span>
                     </div>
-                    <h3 className="font-display text-lg font-bold text-white animate-fade-in-up delay-200">
+                    <h3 className="font-display text-lg font-bold text-white">
                       {card.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-6 text-slate-300 animate-fade-in-up delay-300">
+                    <p className="mt-2 text-sm leading-6 text-slate-300">
                       {card.body}
                     </p>
                     {card.title === "Trusted Supplier" ? (
                       <Link
                         href="/suppliers"
-                        className={`mt-4 inline-flex items-center gap-2 text-sm font-semibold transition ${tone.link} animate-fade-in-up delay-400`}
+                        className={`mt-4 inline-flex items-center gap-2 text-sm font-semibold transition ${tone.link}`}
                       >
                         See suppliers <span aria-hidden="true">&rarr;</span>
                       </Link>
@@ -313,7 +314,7 @@ export default async function Home() {
 
         <section className="bg-[linear-gradient(180deg,#050b16_0%,#07142a_100%)] text-white">
           <div className="mx-auto max-w-6xl px-4 py-8 md:px-8 md:py-12">
-            <div className="rounded-[1.75rem] border border-white/10 bg-[linear-gradient(180deg,rgba(10,16,32,0.98),rgba(7,12,24,0.98))] px-5 py-6 shadow-[0_12px_30px_rgba(0,0,0,0.22)] md:px-6 md:py-8 animate-fade-in-up animate-border-glow">
+            <div className="rounded-[1.75rem] border border-white/10 bg-[linear-gradient(180deg,rgba(10,16,32,0.98),rgba(7,12,24,0.98))] px-5 py-6 shadow-[0_12px_30px_rgba(0,0,0,0.22)] md:px-6 md:py-8 animate-fade-in-up">
               <div className="text-center">
                 <p
                   className="text-xs font-semibold uppercase tracking-[0.35em] text-white/70 animate-fade-in-up"
@@ -332,7 +333,7 @@ export default async function Home() {
               <div className="mt-6 grid gap-4 md:grid-cols-3">
                 <a
                   href={BUSINESS_PHONE_URL}
-                  className="group flex items-center gap-4 rounded-[1.35rem] border border-white/10 bg-white/5 p-4 transition-transform duration-300 hover:-translate-y-1 hover:bg-white/[0.08] animate-stagger-in delay-200 hover:animate-pulse-glow"
+                  className="group flex items-center gap-4 rounded-[1.35rem] border border-white/10 bg-white/5 p-4 transition-transform duration-300 hover:-translate-y-1 hover:bg-white/[0.08] animate-stagger-in delay-200"
                 >
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(180deg,#0b1d3b_0%,#12386a_100%)] text-white shadow-[0_10px_24px_rgba(11,29,59,0.28)] animate-scale-in">
                     <svg
@@ -359,7 +360,7 @@ export default async function Home() {
 
                 <a
                   href="mailto:contact@zowkins.com"
-                  className="group flex items-center gap-4 rounded-[1.35rem] border border-white/10 bg-white/5 p-4 transition-transform duration-300 hover:-translate-y-1 hover:bg-white/[0.08] animate-stagger-in delay-300 hover:animate-pulse-glow"
+                  className="group flex items-center gap-4 rounded-[1.35rem] border border-white/10 bg-white/5 p-4 transition-transform duration-300 hover:-translate-y-1 hover:bg-white/[0.08] animate-stagger-in delay-300"
                 >
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(180deg,#12386a_0%,#5ab214_100%)] text-white shadow-[0_10px_24px_rgba(18,56,106,0.28)] animate-scale-in delay-100">
                     <svg
@@ -387,7 +388,7 @@ export default async function Home() {
 
                 <Link
                   href="/contact"
-                  className="group flex items-start gap-4 rounded-[1.35rem] border border-white/10 bg-white/5 p-4 transition-transform duration-300 hover:-translate-y-1 hover:bg-white/[0.08] animate-stagger-in delay-400 hover:animate-pulse-glow"
+                  className="group flex items-start gap-4 rounded-[1.35rem] border border-white/10 bg-white/5 p-4 transition-transform duration-300 hover:-translate-y-1 hover:bg-white/[0.08] animate-stagger-in delay-400"
                 >
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(180deg,#0b1d3b_0%,#f3c74d_100%)] text-white shadow-[0_10px_24px_rgba(11,29,59,0.28)] animate-scale-in delay-100">
                     <svg

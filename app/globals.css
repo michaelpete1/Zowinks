@@ -108,7 +108,6 @@ h6 {
   background: linear-gradient(90deg, transparent 0%, #f3c74d 50%, transparent 100%);
   background-size: 200% 100%;
   opacity: 0.55;
-  animation: navShimmerTop 4s linear infinite;
 }
 
 /* ══════════════════════════════════════════════════════════════════
@@ -165,7 +164,7 @@ h6 {
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(8px);
   }
 
   to {
@@ -177,7 +176,7 @@ h6 {
 @keyframes fadeInDown {
   from {
     opacity: 0;
-    transform: translateY(-28px);
+    transform: translateY(-8px);
   }
 
   to {
@@ -189,7 +188,7 @@ h6 {
 @keyframes fadeInLeft {
   from {
     opacity: 0;
-    transform: translateX(-36px);
+    transform: translateX(-8px);
   }
 
   to {
@@ -201,7 +200,7 @@ h6 {
 @keyframes fadeInRight {
   from {
     opacity: 0;
-    transform: translateX(36px);
+    transform: translateX(8px);
   }
 
   to {
@@ -213,7 +212,7 @@ h6 {
 @keyframes scaleIn {
   from {
     opacity: 0;
-    transform: scale(0.88);
+    transform: scale(0.98);
   }
 
   to {
@@ -225,7 +224,7 @@ h6 {
 @keyframes scaleInUp {
   from {
     opacity: 0;
-    transform: scale(0.92) translateY(20px);
+    transform: scale(0.99) translateY(8px);
   }
 
   to {
@@ -237,7 +236,7 @@ h6 {
 @keyframes slideUpFade {
   from {
     opacity: 0;
-    transform: translateY(40px);
+    transform: translateY(10px);
   }
 
   to {
@@ -249,7 +248,7 @@ h6 {
 @keyframes staggerIn {
   from {
     opacity: 0;
-    transform: translateY(20px) scale(0.96);
+    transform: translateY(8px);
   }
 
   to {
@@ -341,7 +340,7 @@ h6 {
 @keyframes menuSlideIn {
   from {
     opacity: 0;
-    transform: translateX(100%);
+    transform: translateX(12px);
   }
 
   to {
@@ -416,19 +415,19 @@ h6 {
 
 /* Entrance */
 .animate-fade-in-up {
-  animation: fadeInUp 0.65s ease-out both;
+  animation: fadeInUp 0.4s ease-out both;
 }
 
 .animate-fade-in-down {
-  animation: fadeInDown 0.65s ease-out both;
+  animation: fadeInDown 0.4s ease-out both;
 }
 
 .animate-fade-in-left {
-  animation: fadeInLeft 0.65s ease-out both;
+  animation: fadeInLeft 0.4s ease-out both;
 }
 
 .animate-fade-in-right {
-  animation: fadeInRight 0.65s ease-out both;
+  animation: fadeInRight 0.4s ease-out both;
 }
 
 .animate-scale-in {
@@ -444,7 +443,7 @@ h6 {
 }
 
 .animate-stagger-in {
-  animation: staggerIn 0.6s ease-out both;
+  animation: staggerIn 0.4s ease-out both;
 }
 
 .animate-rise {
@@ -484,7 +483,7 @@ h6 {
 }
 
 .animate-menu-slide-in {
-  animation: menuSlideIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: menuSlideIn 0.25s ease-out both;
 }
 
 .animate-menu-fade-in {
@@ -551,4 +550,15 @@ h6 {
 
 .delay-1000 {
   animation-delay: 1000ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
 }

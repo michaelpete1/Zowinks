@@ -7,6 +7,7 @@ import AddToCartButton from "../../../components/AddToCartButton";
 import { zowkinsApi, ProductDetails, ApiError } from "../../../lib/zowkins-api";
 import { formatPrice } from "../../../lib/catalog";
 import { resolveImageSource } from "../../../lib/media";
+import { pageMetadata } from "../../../lib/seo";
 
 type Props = {
   params: Promise<{ brand: string }>;
@@ -16,10 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { brand } = await params;
   const brandName =
     brand.charAt(0).toUpperCase() + brand.slice(1);
-  return {
-    title: `${brandName} Laptops`,
-    description: `Browse the latest ${brandName} business laptops and workstations.`,
-  };
+  return pageMetadata(`${brandName} Laptops`, `Browse ${brandName} business laptops and workstations.`, `/laptops/${encodeURIComponent(brand)}`);
 }
 
 export default async function BrandPage({ params }: Props) {

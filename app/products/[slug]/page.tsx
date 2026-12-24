@@ -10,6 +10,7 @@ import {
   type ProductDetails,
 } from "../../../lib/zowkins-api";
 import { resolveApiMediaUrl } from "../../../lib/media";
+import { pageMetadata } from "../../../lib/seo";
 
 type ProductPageProps = {
   params: Promise<{
@@ -139,10 +140,7 @@ export async function generateMetadata({
 
   try {
     const product = await zowkinsApi.getProductBySlug(slug);
-    return {
-      title: product.name,
-      description: product.description,
-    };
+    return pageMetadata(product.name, product.description || `View details for ${product.name}.`, `/products/${encodeURIComponent(slug)}`);
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) {
       return { title: "Product not found" };

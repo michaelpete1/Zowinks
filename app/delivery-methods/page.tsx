@@ -2,12 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "../../components/NewNavbar";
 import { zowkinsApi } from "../../lib/zowkins-api";
+import { pageMetadata } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Delivery Methods",
-  description:
-    "Browse available delivery methods and estimated shipping times.",
-};
+export const metadata: Metadata = pageMetadata("Delivery Methods", "Browse available delivery methods and estimated shipping times.", "/delivery-methods");
 
 export const revalidate = 60;
 

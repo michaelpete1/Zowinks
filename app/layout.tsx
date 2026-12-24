@@ -1,34 +1,20 @@
 import type { Metadata } from "next";
 import Footer from "../components/Footer";
 import "./globals.css";
+import { COMPANY_NAME } from "../lib/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://zowkins.com",
   ),
   title: {
-    default: "Zowkins Enterprises Ltd",
-    template: "%s | Zowkins Enterprises Ltd",
+    default: COMPANY_NAME,
+    template: `%s | ${COMPANY_NAME}`,
   },
   description:
     "Business laptops, desktops, accessories, and IT procurement solutions for modern teams.",
   verification: {
     google: "8agw80EvOvtr_C3PnzZ0OYiO1jsYU7vjnIue9H_HR2I",
-  },
-  openGraph: {
-    title: "Zowkins Enterprises Ltd",
-    description:
-      "Business laptops, desktops, accessories, and IT procurement solutions for modern teams.",
-    url: "/",
-    siteName: "Zowkins Enterprises Ltd",
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Zowkins Enterprises Ltd",
-    description:
-      "Business laptops, desktops, accessories, and IT procurement solutions for modern teams.",
   },
   icons: {
     icon: "/icon.png",
