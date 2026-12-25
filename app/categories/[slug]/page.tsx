@@ -6,6 +6,7 @@ import AddToCartButton from "../../../components/AddToCartButton";
 import FallbackImage from "../../../components/FallbackImage";
 import { ApiError, zowkinsApi } from "../../../lib/zowkins-api";
 import { resolveImageSource } from "../../../lib/media";
+import { pageMetadata } from "../../../lib/seo";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -38,10 +39,7 @@ export async function generateMetadata({
 
   try {
     const category = await zowkinsApi.getCategoryBySlug(slug);
-    return {
-      title: category.name,
-      description: category.description,
-    };
+    return pageMetadata(category.name, category.description || `Browse ${category.name} products.`, `/categories/${encodeURIComponent(slug)}`);
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) {
       return { title: "Category not found" };

@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import Autoplay from "embla-carousel-autoplay";
 import useEmblaCarousel from "embla-carousel-react";
 import FallbackImage from "./FallbackImage";
 
@@ -30,19 +29,8 @@ export default function ProductImageGallery({
     {
       loop: hasMultiple,
       align: "start",
+      breakpoints: { "(prefers-reduced-motion: reduce)": { duration: 0 } },
     },
-    hasMultiple
-      ? [
-          Autoplay({
-            delay: 3800,
-            jump: false,
-            playOnInit: true,
-            stopOnInteraction: false,
-            stopOnMouseEnter: true,
-            stopOnFocusIn: true,
-          }),
-        ]
-      : [],
   );
 
   const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);

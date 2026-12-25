@@ -123,6 +123,9 @@ export default function Footer() {
               className="h-20 w-20 rounded-full object-contain drop-shadow-[0_10px_22px_rgba(0,0,0,0.4)]"
               priority
             />
+            <p className="text-sm font-semibold text-white">
+              Zowkins Enterprise Ltd<br /><span className="text-xs font-normal text-slate-300">RC 9213652</span>
+            </p>
           </div>
 
           <nav className="flex flex-wrap items-center gap-5 text-sm text-slate-300 md:justify-center">
@@ -136,13 +139,13 @@ export default function Footer() {
               Products
             </Link>
             <Link
-              href="/desktops"
+              href="/categories/desktop"
               className="transition-colors hover:text-[#f3c74d]"
             >
               Desktops
             </Link>
             <Link
-              href="/accessories"
+              href="/categories/accessories"
               className="transition-colors hover:text-[#5ab214]"
             >
               Accessories

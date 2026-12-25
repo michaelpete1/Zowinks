@@ -111,7 +111,7 @@ export default function Navbar() {
             className="inline-flex items-center gap-2 rounded-2xl bg-white/8 px-2.5 py-1.5 ring-1 ring-white/10 backdrop-blur-sm transition hover:bg-white/12 hover:ring-[#f3c74d]/40"
             aria-label="Zowkins home"
           >
-            <div className="animate-nav-logo-float">
+            <div>
               <Image
                 src="/zowinks-removebg-preview.png"
                 alt="Zowkins logo"
@@ -154,7 +154,7 @@ export default function Navbar() {
 
             <Link
               href="/cart"
-              className="relative rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white shadow-lg transition hover:border-[#f3c74d]/45 hover:bg-white/10 hover:animate-nav-pulse-glow"
+              className="relative rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-white shadow-lg transition hover:border-[#f3c74d]/45 hover:bg-white/10"
               aria-label="View cart"
               title="View cart"
             >

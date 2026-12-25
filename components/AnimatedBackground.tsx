@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useReducedMotion } from "../hooks/useReducedMotion";
 
 interface Particle {
   x: number;
@@ -26,8 +27,10 @@ export default function AnimatedBackground({
   const mouse = useRef({ x: -9999, y: -9999 });
   const rafRef = useRef<number>(0);
   const particlesRef = useRef<Particle[]>([]);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
+    if (prefersReducedMotion) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -121,23 +124,29 @@ export default function AnimatedBackground({
     const onMouseLeave = () => {
       mouse.current = { x: -9999, y: -9999 };
     };
+    const onVisibilityChange = () => {
+      cancelAnimationFrame(rafRef.current);
+      if (!document.hidden) rafRef.current = requestAnimationFrame(draw);
+    };
 
     const ro = new ResizeObserver(resize);
     if (canvas.parentElement) ro.observe(canvas.parentElement);
 
     window.addEventListener("mousemove", onMouseMove, { passive: true });
     window.addEventListener("mouseleave", onMouseLeave);
+    document.addEventListener("visibilitychange", onVisibilityChange);
 
     init();
-    draw();
+    if (!document.hidden) rafRef.current = requestAnimationFrame(draw);
 
     return () => {
       cancelAnimationFrame(rafRef.current);
       ro.disconnect();
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("mouseleave", onMouseLeave);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
     };
-  }, [count, linkDistance]);
+  }, [count, linkDistance, prefersReducedMotion]);
 
   return (
     <canvas

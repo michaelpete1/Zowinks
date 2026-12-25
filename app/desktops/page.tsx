@@ -10,11 +10,9 @@ import {
 } from "../../lib/zowkins-api";
 import { resolveImageSource } from "../../lib/media";
 import { formatDisplayName } from "../../lib/display-name";
+import { pageMetadata } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Desktops",
-  description: "Explore HP and Lenovo desktops for office and business deployments.",
-};
+export const metadata: Metadata = pageMetadata("Desktops", "Explore HP and Lenovo desktops for office and business deployments.", "/desktops");
 
 export const revalidate = 60;
 

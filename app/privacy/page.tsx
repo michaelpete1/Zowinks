@@ -1,13 +1,16 @@
 import Link from "next/link";
 import Navbar from "../../components/NewNavbar";
 import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_URL } from "../../lib/contact";
+import { pageMetadata } from "../../lib/seo";
+
+export const metadata = pageMetadata("Privacy Policy", "Learn how Zowkins Enterprise Ltd handles personal information.", "/privacy");
 
 const lastUpdated = "3 December 2026";
 
 const sections = [
   {
     title: "1. Who we are",
-    body: "Zowkins Enterprises Ltd is the data controller responsible for your personal information. We are an IT hardware procurement company located in Abuja, Nigeria. Contact: contact@zowkins.com.",
+    body: "Zowkins Enterprise Ltd is the data controller responsible for your personal information. We are an IT hardware procurement company located in Abuja, Nigeria. Contact: contact@zowkins.com.",
   },
   {
     title: "2. What information we collect",
@@ -85,7 +88,7 @@ export default function PrivacyPage() {
               Privacy Policy
             </h1>
             <p className="text-sm leading-7 text-white/85 md:text-base">
-              This policy explains what personal data Zowkins Enterprises Ltd collects, why we collect it, how we use and protect it, and your rights under Nigerian data protection law.
+              This policy explains what personal data Zowkins Enterprise Ltd collects, why we collect it, how we use and protect it, and your rights under Nigerian data protection law.
             </p>
           </div>
           <div className="mt-6 flex flex-wrap gap-3 text-sm text-white/80">
@@ -111,7 +114,7 @@ export default function PrivacyPage() {
           <article className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-[0_12px_30px_rgba(15,23,42,0.06)] md:p-8">
             <h2 className="font-display text-2xl font-bold text-slate-900">Data controller</h2>
             <p className="mt-3 text-sm leading-7 text-slate-600">
-              The data controller responsible for your personal information is Zowkins Enterprises Ltd, Abuja, Nigeria. For all data-related requests, contact us at contact@zowkins.com.
+              The data controller responsible for your personal information is Zowkins Enterprise Ltd, Abuja, Nigeria. For all data-related requests, contact us at contact@zowkins.com.
             </p>
             <h2 className="mt-6 font-display text-2xl font-bold text-slate-900">Complaints</h2>
             <p className="mt-3 text-sm leading-7 text-slate-600">
@@ -137,7 +140,7 @@ export default function PrivacyPage() {
               <p>Email: contact@zowkins.com</p>
               <p>Phone: <a href={BUSINESS_PHONE_URL}>{BUSINESS_PHONE_DISPLAY}</a></p>
               <p>Address: Abuja</p>
-              <p>Hours: Monday – Friday, 9:00 – 17:00</p>
+              <p>Hours: Contact us for current support hours.</p>
             </div>
             <Link
               href="/request-quote"
@@ -149,7 +152,7 @@ export default function PrivacyPage() {
         </section>
 
         <p className="mt-8 text-center text-xs text-slate-400">
-          © {new Date().getFullYear()} Zowkins Enterprises Ltd. All rights reserved.{" "}
+          © {new Date().getFullYear()} Zowkins Enterprise Ltd. All rights reserved.{" "}
           ·{" "}
           <Link href="/terms" className="underline hover:text-slate-600">
             Terms of Service

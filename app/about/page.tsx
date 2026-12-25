@@ -4,12 +4,23 @@ import Link from "next/link";
 import Navbar from "../../components/NewNavbar";
 import InfoStrip from "../../components/InfoStrip";
 import RotaryLinesBackground from "../../components/RotaryLinesBackground";
-import { getAppSettings } from "../../lib/app-settings";
+import { BUSINESS_PHONE_DISPLAY, BUSINESS_PHONE_URL } from "../../lib/contact";
+import { getActivePartners } from "../../lib/partners";
 
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about Zowkins Enterprises Ltd and our business IT procurement approach.",
+    "Learn about Zowkins Enterprise Ltd, an Abuja IT supplier for businesses and institutions.",
+  openGraph: {
+    title: "About Us | Zowkins Enterprise Ltd",
+    description: "Learn about Zowkins Enterprise Ltd, an Abuja IT supplier for businesses and institutions.",
+    url: "/about",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Us | Zowkins Enterprise Ltd",
+    description: "Learn about Zowkins Enterprise Ltd, an Abuja IT supplier for businesses and institutions.",
+  },
 };
 
 export const revalidate = 60;
@@ -17,21 +28,21 @@ export const revalidate = 60;
 const metrics = [
   { label: "Procurement", value: "Hardware sourcing" },
   { label: "Response time", value: "Within 24h" },
-  { label: "Delivery scope", value: "Local and regional" },
+  { label: "Delivery", value: "Enquire for areas" },
 ];
 
 const principles = [
   {
-    title: "Procurement made simple",
-    body: "We help businesses source laptops, desktops, and accessories without the usual back-and-forth.",
+    title: "Simple procurement",
+    body: "One team from quote to delivery and setup.",
   },
   {
     title: "Built for real teams",
-    body: "Our focus is dependable stock, practical pricing, and support that keeps orders moving.",
+    body: "Genuine stock, clear pricing, and support that keeps orders moving.",
   },
   {
     title: "Clear communication",
-    body: "You get direct answers, structured quotes, and a process that is easy to follow from start to finish.",
+    body: "Direct answers and structured quotes, with a reply within 24 hours.",
   },
 ];
 
@@ -66,8 +77,8 @@ const aboutGallery = [
   },
 ];
 
-export default async function About() {
-  const { app } = await getAppSettings();
+export default function About() {
+  const partners = getActivePartners();
   return (
     <div className="relative min-h-screen overflow-hidden bg-[linear-gradient(180deg,#050b16_0%,#07142a_48%,#0b1d3b_100%)] text-slate-100">
       <div className="absolute inset-0 z-0">
@@ -87,10 +98,10 @@ export default async function About() {
                 </div>
                 <div className="max-w-2xl space-y-5">
                   <h1 className="font-display text-4xl font-bold leading-tight md:text-5xl lg:text-6xl">
-                    A practical IT supplier for growing businesses.
+                    An Abuja IT supplier you can approve with confidence.
                   </h1>
                   <p className="max-w-xl text-base leading-8 text-slate-100/90 md:text-lg">
-                    {app.description}
+                    Zowkins Enterprise Ltd is an Abuja-based IT supplier for offices, schools and government teams. We supply genuine Dell, HP and Lenovo laptops, desktops and accessories, with full manufacturer warranty. {partners.length > 0 && `We are an authorised ${partners.map((partner) => partner.name === "Dell Technologies" ? "Dell" : partner.name).join(" and ")} partner. `}We are VAT-registered and registered with the CAC under RC 9213652.
                   </p>
                 </div>
 
@@ -116,7 +127,7 @@ export default async function About() {
                       Support
                     </p>
                     <p className="mt-1 text-sm font-semibold">
-                      Support enquiries
+                      Contact us for support hours
                     </p>
                   </div>
                   <div className="rounded-[1.25rem] bg-white/10 px-4 py-4 backdrop-blur-sm">
@@ -124,7 +135,7 @@ export default async function About() {
                       Delivery
                     </p>
                     <p className="mt-1 text-sm font-semibold">
-                      {app.address}
+                      Contact us for delivery areas
                     </p>
                   </div>
                 </div>
@@ -263,6 +274,9 @@ export default async function About() {
               keep the process organized, practical, and easy to approve
               internally.
             </p>
+            <p className="mt-4 max-w-2xl text-base leading-7 text-slate-300">
+              We also handle installation, setup, networking and after-sales support for office rollouts.
+            </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="/request-quote"
@@ -288,6 +302,38 @@ export default async function About() {
                 {item}
               </div>
             ))}
+          </div>
+        </section>
+
+        <section className="mt-10 grid gap-6 lg:grid-cols-2">
+          <div className="rounded-[2rem] border border-white/10 bg-[#0a1020] p-6 md:p-8">
+            <h2 className="font-display text-2xl font-bold text-white">Authorised Partners</h2>
+            {partners.length > 0 ? (
+              <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                {partners.map((partner) => (
+                  <div key={partner.name} className="rounded-[1.25rem] bg-white p-4 text-slate-900">
+                    <Image src={partner.image} alt={`${partner.name} ${partner.label}`} width={220} height={100} className="h-20 w-full object-contain" />
+                    <p className="mt-3 text-sm font-semibold">{partner.name} {partner.label}</p>
+                    <p className="mt-1 text-xs text-slate-600">Valid to {partner.date}</p>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="mt-4 text-sm text-slate-300">Contact us for current partner credentials.</p>
+            )}
+            <p className="mt-5 text-sm text-slate-300">HP is shown as a supplier brand.</p>
+            <Image src="/hplogo.jpg" alt="HP supplier brand" width={100} height={60} className="mt-3 h-14 w-24 rounded-lg bg-white object-contain p-1" />
+          </div>
+          <div className="rounded-[2rem] border border-white/10 bg-[#0a1020] p-6 md:p-8">
+            <h2 className="font-display text-2xl font-bold text-white">Company facts</h2>
+            <dl className="mt-5 space-y-3 text-sm text-slate-300">
+              <div><dt className="font-semibold text-white">Legal name</dt><dd>Zowkins Enterprise Ltd</dd></div>
+              <div><dt className="font-semibold text-white">CAC registration</dt><dd>RC 9213652</dd></div>
+              <div><dt className="font-semibold text-white">VAT</dt><dd>VAT registered</dd></div>
+              <div><dt className="font-semibold text-white">Operating location</dt><dd>Abuja, Nigeria</dd></div>
+              <div><dt className="font-semibold text-white">Phone</dt><dd><a href={BUSINESS_PHONE_URL} className="text-[#f3c74d] hover:underline">{BUSINESS_PHONE_DISPLAY}</a></dd></div>
+              <div><dt className="font-semibold text-white">Email</dt><dd><a href="mailto:contact@zowkins.com" className="text-[#f3c74d] hover:underline">contact@zowkins.com</a></dd></div>
+            </dl>
           </div>
         </section>
 

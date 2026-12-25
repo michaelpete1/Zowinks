@@ -11,11 +11,9 @@ import {
 } from "../../lib/zowkins-api";
 import { resolveImageSource } from "../../lib/media";
 import { formatDisplayName } from "../../lib/display-name";
+import { pageMetadata } from "../../lib/seo";
 
-export const metadata: Metadata = {
-  title: "Laptops",
-  description: "Compare HP, Dell, Lenovo, Asus, and Apple laptops for business and creative work.",
-};
+export const metadata: Metadata = pageMetadata("Laptops", "Compare HP, Dell, Lenovo, Asus, and Apple laptops for business and creative work.", "/laptops");
 
 export const revalidate = 60;
 

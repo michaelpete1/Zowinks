@@ -62,28 +62,9 @@ export default function HomepageCategoriesSection() {
   const [categories, setCategories] =
     useState<CategoryListItem[]>(FALLBACK_CATEGORIES);
   const [errorMessage, setErrorMessage] = useState("");
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
   const carouselRef = useRef<HTMLDivElement | null>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1, rootMargin: "50px" },
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     let alive = true;
@@ -146,23 +127,22 @@ export default function HomepageCategoriesSection() {
     const amount = Math.max(240, Math.floor(el.clientWidth * 0.85));
     el.scrollBy({
       left: direction === "left" ? -amount : amount,
-      behavior: "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
     });
   };
 
   return (
     <section
-      ref={sectionRef}
       className="mx-auto max-w-6xl px-4 py-8 md:px-8 md:py-16"
     >
       <div className="text-center">
         <p
-          className={`text-xs uppercase tracking-[0.35em] text-white/55 ${isVisible ? "animate-fade-in-up animate-text-reveal-word" : "opacity-0"}`}
+          className="text-xs uppercase tracking-[0.35em] text-white/55"
         >
           Categories
         </p>
         <h2
-          className={`mt-2 font-display text-3xl font-bold text-white md:text-4xl ${isVisible ? "animate-fade-in-up delay-100 animate-text-reveal-char" : "opacity-0"}`}
+          className="mt-2 font-display text-3xl font-bold text-white md:text-4xl"
         >
           Browse by category
         </h2>
@@ -180,30 +160,29 @@ export default function HomepageCategoriesSection() {
               onScroll={updateScrollState}
               className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-4 md:gap-6"
             >
-              {categories.map((card, index) => (
+              {categories.map((card) => (
                 <Link
                   key={card.id}
                   href={`/categories/${card.slug}`}
-                  className={`group w-[12.75rem] shrink-0 snap-start overflow-hidden rounded-[1.4rem] border border-white/10 bg-[#0a1020] shadow-[0_14px_30px_rgba(0,0,0,0.28)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(0,0,0,0.34)] sm:w-[16.5rem] md:w-[20rem] animate-stagger-in ${isVisible ? "" : "opacity-0"}`}
-                  style={{ animationDelay: `${index * 80}ms` }}
+                  className="group w-[12.75rem] shrink-0 snap-start overflow-hidden rounded-[1.4rem] border border-white/10 bg-[#0a1020] shadow-[0_14px_30px_rgba(0,0,0,0.28)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(0,0,0,0.34)] sm:w-[16.5rem] md:w-[20rem]"
                 >
                   <div className="relative aspect-[16/10] overflow-hidden bg-slate-100 sm:aspect-[4/3]">
                     <FallbackImage
                       src={resolveImageSource(card.image, "/desktop.jpg")}
                       alt={card.name}
-                      className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"
                       loading="lazy"
                       fetchPriority="low"
                     />
                   </div>
                   <div className="p-4 text-center sm:p-5">
-                    <h3 className="font-display text-base font-bold text-white sm:text-lg animate-fade-in-up delay-100">
+                    <h3 className="font-display text-base font-bold text-white sm:text-lg">
                       {formatDisplayName(card.name, card.name)}
                     </h3>
-                    <p className="mt-2 line-clamp-2 text-xs leading-5 text-slate-300 sm:text-sm sm:leading-6 animate-fade-in-up delay-200">
+                    <p className="mt-2 line-clamp-2 text-xs leading-5 text-slate-300 sm:text-sm sm:leading-6">
                       {card.description}
                     </p>
-                    <span className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-[#f3c74d] sm:mt-4 sm:text-sm animate-fade-in-up delay-300">
+                    <span className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-[#f3c74d] sm:mt-4 sm:text-sm">
                       View More <span aria-hidden="true">&rarr;</span>
                     </span>
                   </div>
